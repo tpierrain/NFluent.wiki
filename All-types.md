@@ -1,5 +1,5 @@
 The following checks are available for objects of any type.
-# Equality
+# Equality related checks
 * **IsEqualTo**
 
 Check if the given value is equal to the expected value, fails otherwise.
@@ -42,3 +42,4 @@ Check.That(sut).HasDifferentValueThan("TheResult");
 // This one fails
 Check.That(sut).HasDifferentValueThan("myResult");
 ```
+# Type related checks
