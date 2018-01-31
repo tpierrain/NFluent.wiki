@@ -1,5 +1,3 @@
-# Welcome to the NFluent wiki
-
 Those pages are dedicated to the documentation of NFluent!
 
 You can also check [NFluent web site](http://www.n-fluent.net/) for general information and presentation material.
@@ -28,5 +26,5 @@ public void CalculatorShouldAddCorrectly()
 ### Why using NFluent instead of the assertion methods provided by your unit test framework
 1. **Clearly expressed checks**: NFluent assertions can be read (almost) as a sentence. Previous example is: check that **mycalculator(2, 5)** _result_ is equal to **7**. This is way better than: assert _that_ are equal **7** and **mycalculator(2, 5)** _result_, unless you are Yoda and you prefer your verb in front
 1. **Helpful error messages**: NFluent provides explicit and guiding messages when an assertion fails. Specifically, it provides a sentence explaining **precisely** why the test failed as well as information regarding the observed result as well as the expected one.
-1.**Auto-completion driven**: modern IDEs provide performant autocompletion logic. NFluent leverages those so you do not have to browse the documention to discvoer what you can do.
-1.**Decoupling**: using an assertion framework will reduce the amount of effort needed if you want/have to migrate to another testing framewok.
+1. **Auto-completion driven**: modern IDEs provide performant autocompletion logic. NFluent leverages those so you do not have to browse the documention to discvoer what you can do.
+1. **Decoupling**: using an assertion framework will reduce the amount of effort needed if you want/have to migrate to another testing framewok.
