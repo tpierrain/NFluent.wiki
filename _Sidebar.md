@@ -3,4 +3,4 @@
   * [Check entry point](NFluent's-assertions-structure)
   * [Chaining checks](chaining)
   * [Customizing NFluent behaviour](configuration)
-* [Check.That](Check-That)
+* [Check.That](Check.That)
