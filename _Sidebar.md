@@ -1,1 +1,1 @@
-[Read this first](https://github.com/tpierrain/NFluent/wiki/NFluent's-assertions-structure)
+[Read this first](NFluent's-assertions-structure)
