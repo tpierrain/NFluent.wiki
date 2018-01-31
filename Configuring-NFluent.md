@@ -6,8 +6,8 @@ That being said, you can influence the behaviour through some properties.
 You can change how equality is evaluated in most checks thanks to the **Check.EqualMode** property. Available optons are defined through the **EqualityMode** enumeration:
 * **EqualityMode.FluentEqual**: Comparison is done using *Equals* method, except for enumeration which are compared on a per entry basis, recursively (each comparison is made using FluentEqual logic). Notes:
   * _This algorithm may be adjusted in future version as it aims at providing the smoothest experience for IsEqualTo check.
-  * _This is the default equality algorithm since V2.1_
-  * _Circular dependencies are properly handled_.
+  * This is the default equality algorithm since V2.1
+  * Circular dependencies are properly handled_.
 * **EqualityMode.Equals**: comparison is made using using *Equals* method. Note:
   * _This was the default mode for V2.0 and earlier_
 * **EqualityMode.OperatorEq**: comparison is done using _operator==()_ when available, revert to _Equals_ otherwise.
