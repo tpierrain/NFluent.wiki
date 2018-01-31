@@ -4,3 +4,7 @@
   * [Chaining checks](chaining)
   * [Customizing NFluent behaviour](configuration)
 * [Check.That](Check.That)
+  * [All types](all)
+  * [IEnumerable](enumerable_types)
+  * [String](strings)
+  * [Numeric Type](numerics)
