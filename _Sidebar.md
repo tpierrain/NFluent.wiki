@@ -5,7 +5,7 @@
   * [Customizing NFluent behaviour](Configuring-NFluent)
 * [Check.That](Check.That)
   * [All types](All-types)
-    * [Equality](All-types#equality)
+    * [Equality](All-types#equality-related-checks)
   * [IEnumerable](enumerable_types)
   * [String](strings)
   * [Numeric Type](numerics)
