@@ -29,5 +29,8 @@ Check.ThatCode ( () =>
 # Check.ThatAsyncCode
 This one must be used to test asynchronous code/delegate lambda.
 
+# Check.ThatDynamic
+This one must be used to capture _dynamics_ type, otherwise you will have compilation errors due to how dynamix types are implemented in .Net.
+
 # Check.ThatEnum
 This one can be used on **value** types, such as _structs_ or _enums_. While those types can be checked with **Check.That**, **Check.ThatEnum** offers some enum/struct specific checks.
