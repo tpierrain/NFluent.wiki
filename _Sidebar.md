@@ -6,6 +6,7 @@
 * [Check.That](Check.That)
   * [All types](All-types)
     * [Equality](All-types#equality-related-checks)
+    * [Type](All-types#type-related-checks)
   * [IEnumerable](enumerable_types)
   * [String](strings)
   * [Numeric Type](numerics)
