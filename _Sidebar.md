@@ -7,6 +7,7 @@
   * [All types](All-types)
     * [Equality](All-types#equality-related-checks)
     * [Type](All-types#type-related-checks)
+  * [Reference types](Reference-types)
   * [IEnumerable](enumerable_types)
   * [String](strings)
   * [Numeric Type](numerics)
