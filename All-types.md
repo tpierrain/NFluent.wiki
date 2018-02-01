@@ -45,7 +45,7 @@ Check.That(sut).HasDifferentValueThan("myResult");
 # Type related checks
 * **IsInstanceOf\<Type\>**, **IsInstanceOfType(Type)**
 
-Checks if the given value is an instance of the specified type, fails otherwise. This check existin generic and non generic format.
+Checks if the given value is an instance of the specified type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
 var sut = "myResult";
 // Those one succeed
@@ -56,7 +56,7 @@ Check.That(sut).IsInstanceOf<int>();
 ```
 * **IsNotInstanceOf\<Type\>**, **IsNotInstanceOfType(Type)**
 
-Checks if the given value is not an instance of the specified type, fails otherwise. This check existin generic and non generic format.
+Checks if the given value is not an instance of the specified type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
 var sut = "myResult";
 // Those one succeed
@@ -65,13 +65,14 @@ Check.That(sut).IsNotInstanceOfType(typeof(int));
 // This one fails
 Check.That(sut).IsNotInstanceOf<string>();
 ```
-* **InheritsFrom\<Type\>**
+* **InheritsFrom\<Type\>**, **InheritsFrom**
 
-Checks if the given value is inherits from the given type, fails otherwise.
+Checks if the given value is inherits from the given type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
 var sut = "myResult";
 // This one succeeds
 Check.That(sut).InheritsFrom<object>();
+Check.That(sut).InheritsFromType(typeof(object));
 // This one fails
 Check.That(sut).InheritsFrom<int>();
 ```
