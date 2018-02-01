@@ -65,7 +65,7 @@ Check.That(sut).IsNotInstanceOfType(typeof(int));
 // This one fails
 Check.That(sut).IsNotInstanceOf<string>();
 ```
-* **InheritsFrom\<Type\>**, **InheritsFrom**
+* **InheritsFrom\<Type\>**, **InheritsFromType**
 
 Checks if the given value is inherits from the given type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
