@@ -64,6 +64,8 @@ Check.That(integers).IsOnlyMadeOf(3, 5, 666);
 // this check fails
 Check.That(integers).IsOnlyMadeOf(3, 5, 666, 0);
 ```
+# Checks on element
+
 ## HasElementAt(_expected_)
 Checks that _sut_ contains an entry at the _expected_ index.
 
