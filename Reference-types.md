@@ -1,6 +1,6 @@
 The following checks are available only for reference types.
 
-* **IsSameReferenceAs(expected)**
+# IsSameReferenceAs(expected)
 
 Checks if a given instance is the same reference than a given instance. Fails otherwise
 
@@ -12,7 +12,7 @@ Check.That(sut).IsSameReferenceAs(sut);
 // This checks fails
 Check.That(sut).IsSameReferenceAs(new object());
 ```
-* **IsDistinctFrom(expected)**
+# IsDistinctFrom(expected)
 
 Checks if a given instance is a different reference than a given instance. Fails otherwise.
 
