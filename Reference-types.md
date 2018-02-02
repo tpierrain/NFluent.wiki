@@ -1,3 +1,4 @@
+# Checks on reference type
 The following checks are available only for reference types.
 
 ## IsSameReferenceAs(_expected_)
