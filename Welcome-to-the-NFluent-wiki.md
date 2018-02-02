@@ -7,6 +7,8 @@ NFluent is an assertion library. It helps developers write and maintain their au
 ### Writing your first test.
 We will use a calculator as our reference project. It will use NUnit as its unit test framework; hints will be added for other frameworks
 ```Csharp
+using NFluent;
+...
 // [Fact] with xUnit 
 // [TestMethod] with MsTest
 [Test] // Using NUnit
