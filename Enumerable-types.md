@@ -2,7 +2,7 @@ The following checks are avaible for all implementation of _IEnumerable_ or _IEn
 
 # Checks on properties
 
-## HasSize
+## HasSize(_expected_)
 Checks that the _sut_ contains the expected number of entries, fails otherwise.
 
 ```csharp
@@ -12,7 +12,7 @@ Check.That(sut).HasSize(10);
 // this check fails
 Check.That(sut).HasSize(11);
 ```
-## IsEmpty
+## IsEmpty()
 Checks that the _sut_ is has no entry, fails otherwise.
 ```csharp
 var sut = new int[0];
@@ -22,7 +22,7 @@ Check.That(sut).IsNullOrEmpty();
 Check.That(new int[1]).IsNullOrEmpty();
 ```
 
-## IsNullOrEmpty
+## IsNullOrEmpty()
 Checks that the _sut_ is a null reference or has no entry, fails otherwise.
 ```csharp
 var sut = new int[0];
@@ -34,7 +34,7 @@ Check.That(nullArray).IsNullOrEmpty();
 Check.That(new int[1]).IsNullOrEmpty();
 ```
 # Checks on content
-## Contains
+## Contains(...)
 Checks that _sut_ contains all provided entries. Duplicates value are allowed. Fails if any entry is absent from the enumeration.
 
 ```csharp
@@ -43,4 +43,34 @@ var integers = new[] { 1, 2, 3, 4, 5, 666 };
 Check.That(integers).Contains(3, 5, 666);
 // this check fails
 Check.That(integers).Contains(3, 5, 666, 0);
+```
+## ContainsExactly(...)
+Checks that _sut_ contains all provided entries and no other. Fails if any entry is absent from the enumeration or if the enumeration contains extra entries.
+
+```csharp
+var integers = new[] {3, 5, 666 };
+// this check succeeds
+Check.That(integers).ContainsExactly(3, 5, 666);
+// this check fails
+Check.That(integers).ContainsExactly(3, 5, 666, 0);
+```
+## IsOnlyMadeOf(...)
+Checks that _sut_ contains all provided entries and no other, disregarding duplicated. Fails if any entry is absent from the enumeration or if the enumeration contains extra entries.
+
+```csharp
+var integers = new[] {3, 3, 5, 5, 5, 666 };
+// this check succeeds
+Check.That(integers).IsOnlyMadeOf(3, 5, 666);
+// this check fails
+Check.That(integers).IsOnlyMadeOf(3, 5, 666, 0);
+```
+## HasElementAt(expected)
+Checks that _sut_ contains an entry at the _expected_ index.
+
+```csharp
+var integers = new[] {3, 5, 666 };
+// this check succeeds
+Check.That(integers).HasElementAt(2);
+// this check fails
+Check.That(integers).HasElementAt(3);
 ```
