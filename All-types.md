@@ -1,6 +1,6 @@
 The following checks are available for objects of any type.
 # Equality related checks
-## IsEqualTo
+## IsEqualTo(_expected_)
 
 Checks if the given value is equal to the expected value, fails otherwise.
 ```csharp
@@ -11,7 +11,7 @@ Check.That(sut).IsEqualTo("myResult");
 Check.That(sut).IsEqualTo("MyResult");
 ```
 _Note: the comparison algorithm can be controlled through configuration._
-## IsNotEqualTo
+## IsNotEqualTo(_expected_)
 
 Checks if the given value is different to the reference value, fails otherwise.
 ```csharp
@@ -22,7 +22,7 @@ Check.That(sut).IsNotEqualTo("TheResult");
 Check.That(sut).IsNotEqualTo("myResult");
 ```
 _Note: the comparison algorithm can be controlled through configuration._
-## **HasSameValueAs**
+## **HasSameValueAs**(_exptected_)
 
 Checks if the given value is equal to the expected value, fails otherwise. Comparison is done using _operator==_.
 ```csharp
@@ -43,7 +43,7 @@ Check.That(sut).HasDifferentValueThan("TheResult");
 Check.That(sut).HasDifferentValueThan("myResult");
 ```
 # Type related checks
-## IsInstanceOf\<Type\>, IsInstanceOfType(Type)
+## IsInstanceOf\<Type\>(), IsInstanceOfType(type)
 
 Checks if the given value is an instance of the specified type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
@@ -54,7 +54,7 @@ Check.That(sut).IsInstanceOfType(typeof(string));
 // This one fails
 Check.That(sut).IsInstanceOf<int>();
 ```
-## **IsNotInstanceOf\<Type\>**, **IsNotInstanceOfType(Type)**
+## IsNotInstanceOf\<Type\>(), IsNotInstanceOfType(type)
 
 Checks if the given value is not an instance of the specified type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
@@ -65,7 +65,7 @@ Check.That(sut).IsNotInstanceOfType(typeof(int));
 // This one fails
 Check.That(sut).IsNotInstanceOf<string>();
 ```
-## InheritsFrom\<Type\>, InheritsFromType
+## InheritsFrom\<Type\>(), InheritsFromType(type)
 
 Checks if the given value is inherits from the given type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
