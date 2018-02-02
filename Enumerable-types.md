@@ -86,8 +86,8 @@ Check.That(integers).HasFirstElement();
 // this check fails
 Check.That(new int[0]).HasFirstElement();
 ```
-## HasLastElement()
-Checks that _sut_ contains an entry at the last index. Fails if the array is empty.
+## HasOneElement()
+Checks that _sut_ contains at least an entry. Fails if the array is empty.
 
 ```csharp
 var integers = new[] {3, 5, 666 };
@@ -95,4 +95,14 @@ var integers = new[] {3, 5, 666 };
 Check.That(integers).HasLastElement();
 // this check fails
 Check.That(new int[0]).HasLastElement();
+```
+## HasOneElement()
+Checks that _sut_ contains one entry at the last index. Fails if the array is empty or has move thant one item.
+
+```csharp
+var integers = new[] {3};
+// this check succeeds
+Check.That(integers).HasOneElement();
+// this check fails
+Check.That(new int[2]).HasOneElement();
 ```
