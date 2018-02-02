@@ -75,7 +75,7 @@ Check.That(integers).HasElementAt(2);
 Check.That(integers).HasElementAt(3);
 ```
 ## HasFirstElement()
-Checks that _sut_ contains an entry at the _expected_ index.
+Checks that _sut_ contains an entry at the first index. Fails if the array is empty.
 
 ```csharp
 var integers = new[] {3, 5, 666 };
@@ -83,4 +83,14 @@ var integers = new[] {3, 5, 666 };
 Check.That(integers).HasFirstElement();
 // this check fails
 Check.That(new int[0]).HasFirstElement();
+```
+## HasLastElement()
+Checks that _sut_ contains an entry at the last index. Fails if the array is empty.
+
+```csharp
+var integers = new[] {3, 5, 666 };
+// this check succeeds
+Check.That(integers).HasLastElement();
+// this check fails
+Check.That(new int[0]).HasLastElement();
 ```
