@@ -9,5 +9,7 @@
     * [Type](All-types#type-related-checks)
   * [Reference types](Reference-types)
   * [IEnumerable](enumerable-types)
+    * [Checks on properties](Enumerable-types#checks-on-properties)
+    * [Checks on content](Enumerable-types#checks-on-content)
   * [String](strings)
   * [Numeric Type](numerics)
