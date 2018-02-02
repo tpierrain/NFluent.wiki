@@ -11,6 +11,6 @@
   * [IEnumerable](enumerable-types)
     * [Checks on properties](Enumerable-types#checks-on-properties)
     * [Checks on content](Enumerable-types#checks-on-content)
-    * [Checks on element](#checks-on-element)
+    * [Checks on element](Enumerable-types#checks-on-element)
   * [String](strings)
   * [Numeric Type](numerics)
