@@ -8,6 +8,6 @@
     * [Equality](All-types#equality-related-checks)
     * [Type](All-types#type-related-checks)
   * [Reference types](Reference-types)
-  * [IEnumerable](enumerable_types)
+  * [IEnumerable](enumerable-types)
   * [String](strings)
   * [Numeric Type](numerics)
