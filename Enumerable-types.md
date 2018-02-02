@@ -65,44 +65,80 @@ Check.That(integers).IsOnlyMadeOf(3, 5, 666);
 Check.That(integers).IsOnlyMadeOf(3, 5, 666, 0);
 ```
 # Checks on element
+The following checks play two roles: they are a check and an _item selector_. They can be followed by the **Which()** keyword which allows to check the selected item.
+
+## Which()
+Can be used after a compatible check. Allows to check the item selected by the previous check. Example
+```csharp
+var integers = new[] {3, 5, 666 };
+// this check succeeds
+Check.That(integers).HasElementAt(1).Which().IsEqualTo(5);
+// this check fails
+Check.That(integers).HasElementAt(0).Which().IsEqualTo(2);
+```
 
 ## HasElementAt(_expected_)
 Checks that _sut_ contains an entry at the _expected_ index.
 
+_Can be followed by Wich()._
+
 ```csharp
 var integers = new[] {3, 5, 666 };
-// this check succeeds
+// those checks succeed
 Check.That(integers).HasElementAt(2);
+Check.That(integers).HasElementAt(1).Which().IsEqualTo(5);
 // this check fails
 Check.That(integers).HasElementAt(3);
 ```
 ## HasFirstElement()
 Checks that _sut_ contains an entry at the first index. Fails if the array is empty.
 
-```csharp
-var integers = new[] {3, 5, 666 };
-// this check succeeds
-Check.That(integers).HasFirstElement();
-// this check fails
-Check.That(new int[0]).HasFirstElement();
-```
-## HasOneElement()
-Checks that _sut_ contains at least an entry. Fails if the array is empty.
+_Can be followed by Which()._
 
 ```csharp
 var integers = new[] {3, 5, 666 };
-// this check succeeds
+// those checks succeed
+Check.That(integers).HasFirstElement();
+Check.That(integers).HasFirstElement().Which().IsEqualTo(3);
+// this check fails
+Check.That(new int[0]).HasFirstElement();
+```
+## HasLastElement()
+Checks that _sut_ contains at least an entry. Fails if the array is empty.
+
+_Can be followed by Which()._
+
+```csharp
+var integers = new[] {3, 5, 666 };
+// those checks succeed
 Check.That(integers).HasLastElement();
+Check.That(integers).HasLastElement().Which().IsEqualTo(666);
 // this check fails
 Check.That(new int[0]).HasLastElement();
 ```
 ## HasOneElement()
 Checks that _sut_ contains one entry at the last index. Fails if the array is empty or has move thant one item.
 
+_Can be followed by Which()._
+
 ```csharp
 var integers = new[] {3};
-// this check succeeds
+// those checks succeed
 Check.That(integers).HasOneElement();
+Check.That(integers).HasOneElement().Which().IsEqualTo(3);
 // this check fails
 Check.That(new int[2]).HasOneElement();
+```
+## HasElementThatMatches(predicate)
+Checks that _sut_ contains one entry for which the predicate is true. Fails otherwise.
+
+_Can be followed by Which()._
+
+```csharp
+var integers = new[] {2, 6};
+// those checks succeed (at least one even entry)
+Check.That(integers).HasElementThatMatches( x => x % 2 == 0);
+Check.That(integers).HasElementThatMatches( x => x % 2 == 0).Which().IsEqualTo(2);
+// this check fails
+Check.That(integers).HasElementThatMatches( x => x < 0);
 ```
