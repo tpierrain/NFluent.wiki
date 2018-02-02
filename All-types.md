@@ -43,7 +43,7 @@ Check.That(sut).HasDifferentValueThan("TheResult");
 Check.That(sut).HasDifferentValueThan("myResult");
 ```
 # Type related checks
-## **IsInstanceOf\<Type\>**, **IsInstanceOfType(Type)**
+## IsInstanceOf\<Type\>, IsInstanceOfType(Type)
 
 Checks if the given value is an instance of the specified type, fails otherwise. This check exists in generic and non generic format.
 ```csharp
