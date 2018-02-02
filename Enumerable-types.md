@@ -3,7 +3,7 @@ The following checks are avaible for all implementation of _IEnumerable_ or _IEn
 # HasSize
 Checks that the _sut_ contains the expected number of entries.
 
-'''csharp
+```csharp
 var sut = new int[10];
 // this check succeeds
 Check.That(sut).HasSize(10);
