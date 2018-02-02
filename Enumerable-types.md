@@ -64,7 +64,7 @@ Check.That(integers).IsOnlyMadeOf(3, 5, 666);
 // this check fails
 Check.That(integers).IsOnlyMadeOf(3, 5, 666, 0);
 ```
-## HasElementAt(expected)
+## HasElementAt(_expected_)
 Checks that _sut_ contains an entry at the _expected_ index.
 
 ```csharp
@@ -73,4 +73,14 @@ var integers = new[] {3, 5, 666 };
 Check.That(integers).HasElementAt(2);
 // this check fails
 Check.That(integers).HasElementAt(3);
+```
+## HasFirstElement()
+Checks that _sut_ contains an entry at the _expected_ index.
+
+```csharp
+var integers = new[] {3, 5, 666 };
+// this check succeeds
+Check.That(integers).HasFirstElement();
+// this check fails
+Check.That(new int[0]).HasFirstElement();
 ```
