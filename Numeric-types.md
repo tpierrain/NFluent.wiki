@@ -47,3 +47,23 @@ Check.That(-1).IsNegativeOrZero();
 Check.That(1).IsNegativeOrZero();
 ```
 
+## IsStrictlyNegative()
+Checks that the _sut_ is negative, fails otherwise.
+
+```csharp
+// This check succeeds
+Check.That(-1).IsStrictlyNegative();
+// This check fails
+Check.That(1).IsStrictlyNegative();
+```
+
+# Comparison checks
+## IsStrictlyGreaterThan(_expected_)
+Checks that the _sut_ is greater than the expected value, fails if less or same.
+
+```csharp
+// This check succeeds
+Check.That(-1).IsStrictlyGreaterThan(-5);
+// This check fails
+Check.That(-1).IsStrictlyGreaterThan(0);
+```
