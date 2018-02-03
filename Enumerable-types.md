@@ -2,12 +2,13 @@ The following checks are avaible for all implementation of _IEnumerable_ or _IEn
 
 # Checks on properties
 
-## HasSize(_expected_)
+## HasSize(_expected_), CountIs(_expected_)
 Checks that the _sut_ contains the expected number of entries, fails otherwise.
 
 ```csharp
 var sut = new int[10];
 // this check succeeds
+Check.That(sut).CountIs(10);
 Check.That(sut).HasSize(10);
 // this check fails
 Check.That(sut).HasSize(11);
@@ -34,6 +35,8 @@ Check.That(nullArray).IsNullOrEmpty();
 Check.That(new int[1]).IsNullOrEmpty();
 ```
 # Checks on content
+
+
 ## Contains(...)
 Checks that _sut_ contains all provided entries. Duplicates value are allowed. Fails if any entry is absent from the enumeration.
 
@@ -44,6 +47,7 @@ Check.That(integers).Contains(3, 5, 666);
 // this check fails
 Check.That(integers).Contains(3, 5, 666, 0);
 ```
+
 ## ContainsExactly(...)
 Checks that _sut_ contains all provided entries and no other. Fails if any entry is absent from the enumeration or if the enumeration contains extra entries.
 
@@ -64,6 +68,40 @@ Check.That(integers).IsOnlyMadeOf(3, 5, 666);
 // this check fails
 Check.That(integers).IsOnlyMadeOf(3, 5, 666, 0);
 ```
+# Contains check extension
+The **Contains** check can be refined using postfix keywords.
+
+## InThatOrder()
+Requires that the **IEnumerable** content is in the expected order.
+
+```csharp
+var integers = new[] { 1, 2, 3, 4, 5, 666 };
+// this check succeeds
+Check.That(integers).Contains(3, 5, 666).InThatOrder();
+// this check fails
+Check.That(integers).Contains(3, 5, 666, 1).InThatOrder();
+```
+## Once()
+Requires that the **IEnumerable** expected content is not duplicated.
+
+```csharp
+var integers = new[] { 1, 2, 3, 4, 5, 666 };
+// this check succeeds
+Check.That(integers).Contains(3, 5, 666).Once();
+// this check fails
+Check.That(new[] { 1, 3, 3, 4, 5, 666 }).Contains(3, 5, 666).Once();
+```
+## Only()
+Requires that the **IEnumerable** contains **only** expected content.
+
+```csharp
+var integers = new[] { 3, 5, 6 };
+// this check succeeds
+Check.That(integers).Contains(3, 5, 6).Only();
+// this check fails
+Check.That(new[] { 3, 4, 5, 6 }).Contains(3, 5, 666).Only();
+```
+
 # Checks on element
 The following checks play two roles: they are a check and an _item selector_. They can be followed by the **Which()** keyword which allows to check the selected item.
 
@@ -130,6 +168,20 @@ Check.That(integers).HasOneElement().Which().IsEqualTo(3);
 Check.That(new int[2]).HasOneElement();
 ```
 ## HasElementThatMatches(predicate)
+Checks that _sut_  (at least) entry for which the predicate is true. Fails if non matches.
+
+_Can be followed by Which()._
+
+```csharp
+var integers = new[] {2, 6, 5};
+// those checks succeed (at least one even entry)
+Check.That(integers).HasElementThatMatches( x => x % 2 == 0);
+Check.That(integers).HasElementThatMatches( x => x % 2 == 0).Which().IsEqualTo(2);
+// this check fails
+Check.That(integers).HasElementThatMatches( x => x < 0);
+```
+
+## ContainsOnlyElementThatMatches(predicate)
 Checks that _sut_ contains one entry for which the predicate is true. Fails otherwise.
 
 _Can be followed by Which()._
@@ -137,8 +189,8 @@ _Can be followed by Which()._
 ```csharp
 var integers = new[] {2, 6};
 // those checks succeed (at least one even entry)
-Check.That(integers).HasElementThatMatches( x => x % 2 == 0);
-Check.That(integers).HasElementThatMatches( x => x % 2 == 0).Which().IsEqualTo(2);
+Check.That(integers).ContainsOnlyElementThatMatches( x => x % 2 == 0);
+Check.That(integers).ContainsOnlyElementThatMatches( x => x % 2 == 0).Which().IsEqualTo(2);
 // this check fails
-Check.That(integers).HasElementThatMatches( x => x < 0);
+Check.That(integers).ContainsOnlyElementThatMatches( x => x < 0);
 ```
