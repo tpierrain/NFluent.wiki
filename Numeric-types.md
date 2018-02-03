@@ -67,3 +67,12 @@ Check.That(-1).IsStrictlyGreaterThan(-5);
 // This check fails
 Check.That(-1).IsStrictlyGreaterThan(0);
 ```
+## IsStrictlyLessThan(_expected_)
+Checks that the _sut_ is less than the expected value, fails if greater or same.
+
+```csharp
+// This check succeeds
+Check.That(-1).IsStrictlyLessThan(0);
+// This check fails
+Check.That(-1).IsStrictlyLessThan(-5);
+```
