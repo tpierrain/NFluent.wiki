@@ -77,4 +77,30 @@ Check.That(-1).IsStrictlyLessThan(0);
 Check.That(-1).IsStrictlyLessThan(-5);
 ```
 # Floating Checks
+## IsCloseTo(_expected_, _tolerance_)
+Checks that the _sut_ has a value close to _expected_, such as Math.Abs(_expected-sut_)<=_tolerance_, fails otherwise.
+
+```csharp
+// This check succeeds
+Check.That(1.1).IsCloseTo(1, .2);
+// This check fails
+Check.That(1.3).IsCloseTo(1, .2);
+```
+## IsFinite()
+Checks that the _sut_ is a finite number, fails otherwise.
+
+```csharp
+// This check succeeds
+Check.That(1.0).IsFinite();
+// This check fails
+Check.That(1.0/0).IsFinite();
+```
 ## IsNan()
+Checks that the _sut_ is **NotANumber**, fails otherwise.
+
+```csharp
+// This check succeeds
+Check.That(0.0/0).IsNan();
+// This check fails
+Check.That(0.0).IsNan();
+```
