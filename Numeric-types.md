@@ -76,3 +76,5 @@ Check.That(-1).IsStrictlyLessThan(0);
 // This check fails
 Check.That(-1).IsStrictlyLessThan(-5);
 ```
+# Floating Checks
+## IsNan()
