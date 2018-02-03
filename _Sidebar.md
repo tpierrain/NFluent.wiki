@@ -15,3 +15,6 @@
     * [Checks on element](Enumerable-types#checks-on-element)
   * [String](strings)
   * [Numeric Type](Numeric-types)
+    * [General properties](Numeric-types#properties)
+    * [Comparisons](Numeric-types#comparison-checks)
+    * [Floating checks](Numeric-types#floating-checks)
