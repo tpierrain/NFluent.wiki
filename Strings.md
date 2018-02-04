@@ -26,3 +26,21 @@ Check.That("test").HasContent();
 Check.That("").IsNotEmpty;
 Check.That("").HasContent;
 ```
+
+# Checks on content
+## Contains(_expected_)
+Checks that the _sut_ contains _expected_, fails if _expected_ is not found.
+```csharp
+// those checks succeed
+Check.That("this is a test").Contains("test");
+// those checks fail
+Check.That("this is a test").Contains("check");
+```
+## DoesNotContain(_reference_)
+Checks that the _sut_ does not contain _reference_, fails if _reference_ is found.
+```csharp
+// those checks succeed
+Check.That("this is a test").Contains("check");
+// those checks fail
+Check.That("this is a test").Contains("test");
+```
