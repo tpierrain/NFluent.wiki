@@ -11,7 +11,7 @@ Check.That(dico).ContainsKey("myKey");
 // this check fails
 Check.That(dico).ContainsKey("otherKey");
 ```
-## ContainsPair(_expectedKey_, _exptectedValue_)
+## ContainsPair(_expectedKey_, _expectedValue_)
 Checks that the _sut_ is a dictionary containing _expectedKey_ as a key referring to _expectedValue_; fails otherwise.
 
 ```csharp
@@ -25,7 +25,7 @@ Check.That(dico).ContainsPair("myKey", "otherValue");
 Check.That(dico).ContainsPair("otherKey", "myValue");
 ```
 
-## ContainsValue(_exptectedValue_)
+## ContainsValue(_expectedValue_)
 Checks that the _sut_ is a dictionary containing _expectedValue_ as a value; fails otherwise.
 
 ```csharp
