@@ -17,7 +17,7 @@
     * [Checks on properties](Strings#checks-on-properties)
     * [Checks on content](Strings#checks-on-content)
     * [Checks with RegExp](Strings#regular-expression-checks)
-    * [Extension](Strings#Extension)
+    * [Extension](Strings#extension)
   * [Numeric Type](Numeric-types)
     * [General properties](Numeric-types#properties)
     * [Comparisons](Numeric-types#comparison-checks)
