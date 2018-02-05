@@ -14,6 +14,8 @@
     * [Extension to Contains ](Enumerable-types#contains-check-extension)
     * [Checks on element](Enumerable-types#checks-on-element)
   * [String](strings)
+    * [Checks on properties](Strings#checks-on-properties)
+    * [Checks on content](Strings#checks-on-content)
   * [Numeric Type](Numeric-types)
     * [General properties](Numeric-types#properties)
     * [Comparisons](Numeric-types#comparison-checks)
