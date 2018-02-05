@@ -68,6 +68,14 @@ Check.That("This is a TEST").IsEqualIgnoringCase("this is a test");
 // this check fails
 Check.That("this is a test").IsEqualIgnoringCase("this");
 ```
+## IsOneOf(_expected_, _otherExpected_, ...)
+Checks that the _sut_ is one of the _expected_strings; fails otherwise.
+```csharp
+// this check succeeds
+Check.That("correct").IsOneOf("ok", "valid", "correct");
+// this check fails
+Check.That("ko").IsOneOf("ok", "valid", "correct");
+```
 
 # Regular expression checks
 ## Matches(_expression_)
