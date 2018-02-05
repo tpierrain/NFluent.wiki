@@ -31,16 +31,68 @@ Check.That("").HasContent;
 ## Contains(_expected_)
 Checks that the _sut_ contains _expected_, fails if _expected_ is not found.
 ```csharp
-// those checks succeed
+// this check succeeds
 Check.That("this is a test").Contains("test");
-// those checks fail
+// this check fails
 Check.That("this is a test").Contains("check");
 ```
 ## DoesNotContain(_reference_)
 Checks that the _sut_ does not contain _reference_, fails if _reference_ is found.
 ```csharp
-// those checks succeed
+// this check succeeds
 Check.That("this is a test").Contains("check");
-// those checks fail
+// this check fails
 Check.That("this is a test").Contains("test");
+```
+## StartsWith(_reference_)
+Checks that the _sut_ does start with _reference_, fails otherwise.
+```csharp
+// this check succeeds
+Check.That("this is a test").StartsWith("this");
+// this check fails
+Check.That("this is a test").StartsWith("test");
+```
+## EndsWith(_reference_)
+Checks that the _sut_ does end with _reference_, fails otherwise.
+```csharp
+// this check succeeds
+Check.That("this is a test").EndsWith("test");
+// this check fails
+Check.That("this is a test").EndsWith("this");
+```
+## IsEqualIgnoringCase(_expected_)
+Checks that the _sut_ is equal to _expected_, without taking case into account. Fails otherwise.
+```csharp
+// this check succeeds
+Check.That("This is a TEST").IsEqualIgnoringCase("this is a test");
+// this check fails
+Check.That("this is a test").IsEqualIgnoringCase("this");
+```
+
+# Regular expression checks
+## Matches(_expression_)
+Checks that the _sut_ matches the _expected_ regular expression, fails if not.
+```csharp
+// this check succeeds
+Check.That("peach").Matches("p([a-z]+)ch");
+// this check fails
+Check.That("peas").Matches("p([a-z]+)ch");
+```
+## DoesNotMatch(_expression_)
+Checks that the _sut_ does **not match** the _expected_ regular expression, fails if not.
+```csharp
+// this check succeeds
+Check.That("peas").DoesNotMatch("p([a-z]+)ch");
+// this check fails
+Check.That("peas").DoesNotMatch("p([a-z]+)ch");
+```
+# Extension
+## AsLines()
+Allows to perform checks on the _sut_ as if it was an array of strings, where each string is a line of the original text.
+
+```csharp
+// this check succeeds
+Check.That("hello\r\nthere").AsLines().HasSize(2);
+// this check fails
+Check.That("hello\r\nthere").AsLines().HasElementAt(1).Which().IsEqualTo("you");
 ```
