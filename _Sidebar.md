@@ -24,3 +24,4 @@
     * [Floating checks](Numeric-types#floating-checks)
   * [Dictionary](Dictionaries)
   * [Boolean](booleans)
+  * [Char](Characters)
