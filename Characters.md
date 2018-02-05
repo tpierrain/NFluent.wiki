@@ -26,4 +26,20 @@ Check.That('A').IsAPunctuationMark();
 ```
 # Value
 ## IsSameLetterAs(_expected_)
-Checks that _sut_ is the same letter than _expected_, disregarding case; fails otherwise.
+Checks that _sut_ is the same letter than _expected_, disregarding case; fails otherwise. Note that _expected_ **must be a letter**.
+```csharp
+// this check succeeds
+Check.That('a').IsSameLetterAs('A');
+// this check fails
+Check.That('2').IsSameLetterAs('2');
+```
+# Value
+## IsSameLetterButWithDifferentCase(_expected_)
+Checks that _sut_ is the same letter than _expected_, with a different case; fails otherwise. Note that _expected_ **must be a letter**.
+```csharp
+// this check succeeds
+Check.That('a').IsSameLetterAs('A');
+// those checks fail
+Check.That('2').IsSameLetterAs('a');
+Check.That('a').IsSameLetterAs('a');
+```
