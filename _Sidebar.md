@@ -22,3 +22,4 @@
     * [General properties](Numeric-types#properties)
     * [Comparisons](Numeric-types#comparison-checks)
     * [Floating checks](Numeric-types#floating-checks)
+  * [Booleans](bools)
