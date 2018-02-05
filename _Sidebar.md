@@ -28,4 +28,9 @@
     * [Checks on properties](Characters#properties)
     * [Checks on value](Characters#Value)
   * [IComparable](IComparable)
+  * [DateTime](DateTime-checks)
+  * [Misc](Misc-checks)
+    * [Boolean](Misc-checks#booleans)
+    * [EventWaitHandle](Misc-checks#EventWaitHandle)
+    * [Stream](Misc-Checks#Stream)
 
