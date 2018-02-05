@@ -38,8 +38,8 @@ Check.That('2').IsSameLetterAs('2');
 Checks that _sut_ is the same letter than _expected_, with a different case; fails otherwise. Note that _expected_ **must be a letter**.
 ```csharp
 // this check succeeds
-Check.That('a').IsSameLetterAs('A');
+Check.That('a').IsSameLetterButWithDifferentCase('A');
 // those checks fail
-Check.That('2').IsSameLetterAs('a');
-Check.That('a').IsSameLetterAs('a');
+Check.That('2').IsSameLetterButWithDifferentCase('a');
+Check.That('a').IsSameLetterButWithDifferentCase('a');
 ```
