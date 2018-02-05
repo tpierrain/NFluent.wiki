@@ -27,3 +27,5 @@
   * [Char](Characters)
     * [Checks on properties](Characters#properties)
     * [Checks on value](Characters#Value)
+  * [IComparable](IComparable)
+
