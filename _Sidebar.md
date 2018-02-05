@@ -23,5 +23,5 @@
     * [Comparisons](Numeric-types#comparison-checks)
     * [Floating checks](Numeric-types#floating-checks)
   * [Dictionary](Dictionaries)
-  * [Boolean](booleans)
+  * [Boolean](Booleans)
   * [Char](Characters)
