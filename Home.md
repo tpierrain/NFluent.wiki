@@ -2,3 +2,5 @@ Welcome to the NFluent wiki!
 Those pages are dedicated to the documentation of NFluent!
 
 You can also check [NFluent web site](http://www.n-fluent.net/) for general information and presentation material.
+This documentation reflects the latest available version.
+
