@@ -1,0 +1,48 @@
+**Check.That(Async)Code** is the entry points you will use to check bits of code or delegates.
+Use **Check.ThatAsyncCode** for asyc methods/delegates, **Check.ThatCode** otherwise.
+
+# Performance
+## LastsLessThan(_duration_, _unit_)
+Checks that the code is executed within a given _duration_, expressed in _unit_ of time; fails otherwise.
+
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+  for (var i = 0; i < 100; i++) {}
+}).LastsLessThan(10, TimeUnit.Millisecons);
+// This check fails
+Check.ThatCode( () =>
+{
+  for (var i = 0; i < 5; i++)
+  {
+    Thread.Sleep(10);
+  }
+}).LastsLessThan(10, TimeUnit.Millisecons);
+```
+
+## ConsumesLessThan(_duration_, _unit_)
+Checks that the code CPU time consumption is below a given _duration_, expressed in _unit_ of time; fails otherwise. Note that on Windows system, CPU time measure has a resolution of 10-15 ms, therefore you should use this check on code consumming 50ms of CPU time or more.
+
+```csharp
+// This check succeeds
+Check.ThatCode(c() =>
+{
+  Thread.Sleep(20);
+}).ConsumesLessThan(100, TimeUnit.Milliseconds);
+
+// This check fails (code explicitely consumes 40ms of computation time)
+Check.ThatCode(
+() =>
+{
+  var timer = new Stopwatch();
+  timer.Start();
+  while (timer.ElapsedMilliseconds < 40)
+  {
+    for (var i = 0; i < 1000000; i++)
+    { var unused = i * 2;}
+  }
+}).ConsumesLessThan(10, TimeUnit.Milliseconds);
+```
+
+
