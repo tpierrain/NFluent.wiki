@@ -16,5 +16,5 @@
   * [Char](Characters) ([Properties](Characters#properties), [Value](Characters#Value))
   * [IComparable](IComparable)
   * [DateTime](DateTime-checks)
-  * [Misc](Misc-checks): [Boolean](Misc-checks#booleans), [TimeSpan](Misc-Checks#TimeSpan), [Stream](Misc-Checks#Stream), [EventWaitHandle](Misc-checks#EventWaitHandle)
+  * [Misc](Misc-checks): [Boolean](Misc-checks#boolean), [TimeSpan](Misc-Checks#timespan), [Stream](Misc-Checks#stream), [EventWaitHandle](Misc-checks#eventwaithandle)
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
