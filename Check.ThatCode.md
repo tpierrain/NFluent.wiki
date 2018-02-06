@@ -8,8 +8,7 @@ Checks that the code does not throw any exception; fails if any exception is thr
 ```csharp
 // This check succeeds
 Check.ThatCode( () =>
-{
-}).DoesNoThrow();
+{}).DoesNoThrow();
 // This check fails
 Check.ThatCode( () =>
 {
