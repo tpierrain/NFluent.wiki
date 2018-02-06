@@ -20,7 +20,7 @@ Check.That(true).IsFalse);
 # TimeSpan
 ## IsLessThan(_duration_, _unit_)
 Checks that the _sut_ represents a duration which is shorter than the expected duration; fails if longer or equal.
-Uses the [TimeUnit](types#timeunit) to express the unit of time in which the duration is expressed.
+Uses the [TimeUnit](types#timeunit) to express the unit of time (of the duration).
 ````csharp
 // This check succeeds.
 Check.That(TimeSpan.FromSeconds(2)).IsLessThan(3, TimeUnit.Seconds);
@@ -29,10 +29,22 @@ Check.That(TimeSpan.FromDays(2)).IsLessThan(1, TimeUnit.Hours);
 ```
 ## IsGreaterThan(_duration_, _unit_)
 Checks that the _sut_ represents a duration which is longer than the expected duration; fails if shorter or equal.
-Uses the [TimeUnit](types#timeunit) to express the unit of time in which the duration is expressed.
+Uses the [TimeUnit](types#timeunit) to express the unit of time in (of the the duration).
 ````csharp
 // This check succeeds.
 Check.That(TimeSpan.FromSeconds(2)).IsGreaterThan(1, TimeUnit.Seconds);
 // This check fails
 Check.That(TimeSpan.FromDays(2)).IsGreaterThan(3, TimeUnit.Hours);
+```
+# EventWaitHandler
+# IsSetWithin(_duration_, _unit_)
+Checks that the _sut_ is an **EventWaitHandler** that will be in **set** state within the given _duration_.
+Uses the [TimeUnit](types#timeunit) to express the unit of time in (of the the duration).
+
+````csharp
+// Syntax example
+var sut = new EventWaitHandle(true, EventResetMode.AutoReset);
+Check.That(sut).IsSetWithin(1, TimeUnit.Milliseconds);
+// This check fails (event has been auto reseted by previous check)
+Check.That(sut).IsSetWithin(1, TimeUnit.Milliseconds);
 ```
