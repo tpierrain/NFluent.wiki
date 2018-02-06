@@ -20,7 +20,7 @@ Check.That(true).IsFalse);
 # TimeSpan
 ## IsLessThan(_duration_, _unit_)
 Checks that the _sut_ represents a duration which is shorter than the expected duration; fails if longer or equal.
-Uses the [TimeUnit](TimeUnit-enum) to express the unit of time in which the duration is expressed.
+Uses the [TimeUnit](types#timeunit) to express the unit of time in which the duration is expressed.
 ````csharp
 // This check succeeds.
 Check.That(TimeSpan.FromSeconds(2)).IsLessThan(3, TimeUnit.Seconds);
