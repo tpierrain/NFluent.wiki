@@ -1,7 +1,7 @@
 * [Welcome](./)
 * [How to start](Welcome-to-the-NFluent-wiki)
   * [Check entry point](NFluent's-assertions-structure)
-  * [Chaining checks](chaining)
+  * [Chaining checks](chaining-checks)
   * [Customizing NFluent behaviour](Configuring-NFluent)
 * [Check.That](Check.That)
   * [All](All-types) ([Equality](All-types#equality-related-checks), [Type](All-types#type-related-checks))
