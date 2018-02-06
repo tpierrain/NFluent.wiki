@@ -17,6 +17,47 @@ Check.That(false).IsFalse();
 // this check fails
 Check.That(true).IsFalse);
 ```
+# Enum
+## HasFlag(_expected_) _(V2.2+)_
+Checks that the _sut_ is a flag enum (using FlagsAttributes) which has _expected_ flag set.
+If _expected_ is 0, you should use IsEqualTo instead.
+```csharp
+var sut = MultiHue.Black + MultiHue.Red;
+// This check succeeds.
+Check.That(sut).HasFlag(MultiHue.Red);
+// This check fails
+Check.That(sut).HasFlag(MultiHue.Green);
+...
+[FlagsAttribute] 
+enum MultiHue : short
+{
+   None = 0,
+   Black = 1,
+   Red = 2,
+   Green = 4,
+   Blue = 8
+};
+```
+## DoesNotHaveFlag(_reference_) _(V2.2+)_
+Checks that the _sut_ is a flag enum (using FlagsAttributes) which has _reference_ flag ** not set**.
+If _expected_ is 0, you should use IsEqualTo instead.
+```csharp
+var sut = MultiHue.Black + MultiHue.Red;
+// This check succeeds.
+Check.That(sut).DoesNotHaveFlag(MultiHue.Green);
+// This check fails
+Check.That(sut).DoesNotHaveFlag(MultiHue.Red);
+...
+[FlagsAttribute] 
+enum MultiHue : short
+{
+   None = 0,
+   Black = 1,
+   Red = 2,
+   Green = 4,
+   Blue = 8
+};
+```
 # TimeSpan
 ## IsLessThan(_duration_, _unit_)
 Checks that the _sut_ represents a duration which is shorter than the expected duration; fails if longer or equal.
