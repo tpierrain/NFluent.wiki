@@ -13,7 +13,7 @@
   * [Numeric Type](Numeric-types)([Properties](Numeric-types#properties), [Comparisons](Numeric-types#comparison-checks), [Floating](Numeric-types#floating-checks))
   * [Dictionary](Dictionaries)
   * [Boolean](Booleans)
-  * [Char](Characters): [Properties](Characters#properties)[Value](Characters#Value)
+  * [Char](Characters)([Properties](Characters#properties), [Value](Characters#Value))
   * [IComparable](IComparable)
   * [DateTime](DateTime-checks)
   * [Misc](Misc-checks)([Boolean](Misc-checks#booleans), [EventWaitHandle](Misc-checks#EventWaitHandle), [Stream](Misc-Checks#Stream))
