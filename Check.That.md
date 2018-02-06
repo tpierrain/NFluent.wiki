@@ -1,6 +1,8 @@
 Check.That is likely the entry point you will use the most for your assertions.
 It supports checks for all types.
-  * [All](All-types) ([Equality](All-types#equality-related-checks), [Type](All-types#type-related-checks))
+  * [All](All-types)
+    * [Equality](All-types#equality-related-checks)
+    * [Type](All-types#type-related-checks)
   * [Reference types](Reference-types)
   * [IEnumerable](enumerable-types)
     * [Properties](Enumerable-types#checks-on-properties)
