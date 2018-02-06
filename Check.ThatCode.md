@@ -77,6 +77,15 @@ Check.ThatCode( () =>
 }).Throws<ApplicationException>().WithMessage("GeneralFailure");
 ```
 
+# Results extension
+## WhichResult<_Type_>()
+**Not a check**. Allows to perform checks on the result of the function checked thanks to **Check.ThatCode** or **Check.ThatAsyncCode**
+```csharp
+// This check succeeds
+Check.ThatCode( () => 42).DoesNotThrow().And.WhichResult().IsEqualTo(2);
+```
+
+
 # Performance
 ## LastsLessThan(_duration_, _unit_)
 Checks that the code is executed within a given _duration_, expressed in _unit_ of time; fails otherwise.
