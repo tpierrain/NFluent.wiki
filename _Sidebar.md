@@ -6,7 +6,7 @@
 * [Check.That](Check.That)
   * [All](All-types): [Equality](All-types#equality-related-checks), [Type](All-types#type-related-checks)
   * [Reference types](Reference-types)
-  * [IEnumerable](enumerable-types): [Properties](Enumerable-types#checks-on-properties), [Content](Enumerable-types#checks-on-content, [Elements](Enumerable-types#checks-on-element)
+  * [IEnumerable](enumerable-types): [Properties](Enumerable-types#checks-on-properties), [Content](Enumerable-types#checks-on-content), [Elements](Enumerable-types#checks-on-element)
     * [Extension to Contains ](Enumerable-types#contains-check-extension)
   * [String](strings)
     * [Checks on properties](Strings#checks-on-properties)
