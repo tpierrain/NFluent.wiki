@@ -73,3 +73,40 @@ Check.That(sut).IsSameYearAs(new DateTime(2014, 2, 7, 9, 18, 12);
 ```
 # Comparison
 ## IsBefore(_reference_)
+Checks that the _sut_ represents a date time earlier than _reference_, fails otherwise.
+```csharp
+var sut = new DateTime(2018, 2, 6, 9, 18, 12);
+// This check succeeds
+Check.That(sut).IsBefore(new DateTime(2018, 11, 6, 8, 17, 15);
+// This check fails
+Check.That(sut).IsBefore(new DateTime(2014, 2, 5, 9, 18, 12);
+```
+## IsAfter(_reference_)
+Checks that the _sut_ represents a date time later than _reference_, fails otherwise.
+```csharp
+var sut = new DateTime(2018, 2, 6, 9, 18, 12);
+// This check succeeds
+Check.That(sut).IsAfter(new DateTime(2018, 2, 5, 8, 17, 15);
+// This check fails
+Check.That(sut).IsAfter(new DateTime(2014, 2, 8, 9, 18, 12);
+```
+## IsBeforeOrEqualTo(_reference_)
+Checks that the _sut_ represents a date time earlier than _reference_, fails otherwise.
+```csharp
+var sut = new DateTime(2018, 2, 6, 9, 18, 12);
+// Those checks succeed
+Check.That(sut).IsBeforeOrEqualTo(new DateTime(2018, 11, 6, 8, 17, 15);
+Check.That(sut).IsBeforeOrEqualTo(new DateTime(018, 2, 6, 9, 18, 12);
+// This check fails
+Check.That(sut).IsBeforeOrEqualTo(new DateTime(2014, 2, 5, 9, 18, 12);
+```
+## IsAfterOrEqualTo(_reference_)
+Checks that the _sut_ represents a date time later than _reference_, fails otherwise.
+```csharp
+var sut = new DateTime(2018, 2, 6, 9, 18, 12);
+// Those checks succeed
+Check.That(sut).IsAfterOrEqualTo(new DateTime(2018, 2, 5, 8, 17, 15);
+Check.That(sut).IsAfterOrEqualTo(new DateTime(2018, 2, 6, 9, 18, 12);
+// This check fails
+Check.That(sut).IsAfterOrEqualTo(new DateTime(2014, 2, 8, 9, 18, 12);
+```
