@@ -1,5 +1,6 @@
 **Check.That(Async)Code** is the entry points you will use to check bits of code or delegates.
 Use **Check.ThatAsyncCode** for asyc methods/delegates, **Check.ThatCode** otherwise.
+All following checks can be used with **CheckThatCode** as well as **CheckThatAsyncCode**.
 
 # Exceptions
 ## DoesNotThrow()
