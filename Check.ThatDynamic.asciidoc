@@ -1,0 +1,32 @@
+**Check.ThatDynamic** allows to perform some checks on Dynamics.
+
+## IsNotNull()
+Checks that the _sut_ is a non null dynamic.
+```csharp
+dynamic sut = "someDynamic";
+// This check succeeds
+Check.ThatDynamic(sut).IsNotNull();
+// This check fails
+Check.ThatDynamic(null).IsNotNull();
+```
+
+## IsSameReferenceAs(_expected_)
+Checks that the _sut_ has the _expected_ reference; fails otherwise.
+```csharp
+dynamic sut = "someDynamic";
+// This check succeeds
+Check.ThatDynamic(sut).IsSameReferenceAs(sut);
+// This check fails
+Check.ThatDynamic(sut).IsSameReferenceAs("other");
+```
+
+## IsEqualTo(_expected_)
+Checks that the _sut_ is equal to _expected; fails otherwise.
+```csharp
+dynamic sut = "someDynamic";
+// This check succeeds
+Check.ThatDynamic(sut).IsEqualTo("someDynamic");
+// This check fails
+Check.ThatDynamic(sut).IsEqualTo("other");
+```
+
