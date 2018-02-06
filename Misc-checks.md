@@ -27,3 +27,12 @@ Check.That(TimeSpan.FromSeconds(2)).IsLessThan(3, TimeUnit.Seconds);
 // This check fails
 Check.That(TimeSpan.FromDays(2)).IsLessThan(1, TimeUnit.Hours);
 ```
+## IsGreaterThan(_duration_, _unit_)
+Checks that the _sut_ represents a duration which is longer than the expected duration; fails if shorter or equal.
+Uses the [TimeUnit](types#timeunit) to express the unit of time in which the duration is expressed.
+````csharp
+// This check succeeds.
+Check.That(TimeSpan.FromSeconds(2)).IsGreaterThan(1, TimeUnit.Seconds);
+// This check fails
+Check.That(TimeSpan.FromDays(2)).IsGreaterThan(3, TimeUnit.Hours);
+```
