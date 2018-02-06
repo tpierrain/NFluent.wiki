@@ -16,5 +16,5 @@
   * [Char](Characters)([Properties](Characters#properties), [Value](Characters#Value))
   * [IComparable](IComparable)
   * [DateTime](DateTime-checks)
-  * [Misc](Misc-checks)([Boolean](Misc-checks#booleans), [EventWaitHandle](Misc-checks#EventWaitHandle), [Stream](Misc-Checks#Stream))
+  * [Misc](Misc-checks): ([Boolean](Misc-checks#booleans), [Stream](Misc-Checks#Stream), [EventWaitHandle](Misc-checks#EventWaitHandle))
 
