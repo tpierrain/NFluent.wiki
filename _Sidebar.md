@@ -4,7 +4,7 @@
   * [Chaining checks](chaining)
   * [Customizing NFluent behaviour](Configuring-NFluent)
 * [Check.That](Check.That)
-  * [All types](All-types): [Equality](All-types#equality-related-checks), [Type](All-types#type-related-checks)
+  * [All](All-types): [Equality](All-types#equality-related-checks), [Type](All-types#type-related-checks)
   * [Reference types](Reference-types)
   * [IEnumerable](enumerable-types)
     * [Checks on properties](Enumerable-types#checks-on-properties)
