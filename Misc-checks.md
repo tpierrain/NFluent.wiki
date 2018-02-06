@@ -40,10 +40,10 @@ Check.That(TimeSpan.FromDays(2)).IsGreaterThan(3, TimeUnit.Hours);
 ## HasSameSequenceOfBytesAs(_expected_)
 Check that the _sut_ is a stream with the same content as _expected_.
 ```csharp
-// Syntax example
+// This check succeeds
 var sut = new MemoryStream(new byte[]{1, 2, 3}); 
 Check.That(sut).HasSameSequenceOfBytesAs(new MemoryStream(new byte[]{1, 2, 3}));
-// This check fails (event has been auto reseted by previous check)
+// This check fails
 Check.That(sut).HasSameSequenceOfBytesAs(new MemoryStream(new byte[]{2, 2, 3}));
 ```
 
@@ -69,6 +69,6 @@ Uses the [TimeUnit](types#timeunit) to express the unit of time in (of the the d
 var sut = new EventWaitHandle(false, EventResetMode.AutoReset);
 Check.That(sut).IsSetWithin(1, TimeUnit.Milliseconds);
 sut.Set();
-// This check fails (event has been auto reseted by previous check)
+// This check fails
 Check.That(sut).IsSetWithin(1, TimeUnit.Milliseconds);
 ```
