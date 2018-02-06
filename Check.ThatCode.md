@@ -1,6 +1,82 @@
 **Check.That(Async)Code** is the entry points you will use to check bits of code or delegates.
 Use **Check.ThatAsyncCode** for asyc methods/delegates, **Check.ThatCode** otherwise.
 
+# Exceptions
+## DoesNotThrow()
+Checks that the code does not throw any exception; fails if any exception is thrown.
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+}).DoesNoThrow();
+// This check fails
+Check.ThatCode( () =>
+{
+  throw new Exception();
+}).DoesNoThrow();
+```
+## Throws<_Type_>()
+Checks that the code does throw an exception of type _Type_; fails if no exception or any other exception is thrown.
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+  throw new ApplicationException("GeneralFailure");
+}).Throws<ApplicationException>();
+// Those checks fail
+Check.ThatCode( () =>
+{
+}).Throws<ApplicationException>();
+Check.ThatCode( () =>
+{
+  throw new Exception();
+}).Throws<ApplicationException>();
+```
+## ThrowsAny()
+Checks that the code does throw an exception; fails if no exception is thrown.
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+  throw new ApplicationException("GeneralFailure");
+}).ThrowsAny();
+// This check fails
+Check.ThatCode( () =>
+{
+}).ThrowsAny();
+```
+
+## Extensions to Exception checks
+### DueTo<_Type_>()
+Checks that the raised exception has an inner exception of the expected _Type_; fails otherwise.
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+  throw new Exception("GeneralFailure", new ApplicationException("rootCause"));
+}).Throws<Exception>().DueTo<ApplicationException>("GeneralFailure");
+// This check fails
+Check.ThatCode( () =>
+{
+  throw new Exception("GeneralFailure", new SystemException("rootCause"));
+}).Throws<Exception>().DueTo<ApplicationException>("GeneralFailure");
+```
+
+### WithMessage(_expected_)
+Checks that the thrown exception is raised with the _expected_ message; fails otherwise.
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+  throw new Exception("GeneralFailure");
+}).Throws<ApplicationException>().WithMessage("GeneralFailure");
+// This check fails
+Check.ThatCode( () =>
+{
+  throw new ApplicationException("Failure");
+}).Throws<ApplicationException>().WithMessage("GeneralFailure");
+```
+
 # Performance
 ## LastsLessThan(_duration_, _unit_)
 Checks that the code is executed within a given _duration_, expressed in _unit_ of time; fails otherwise.
