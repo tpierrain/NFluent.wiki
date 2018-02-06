@@ -1,4 +1,4 @@
-Check.That is likely the entry point you will use the most for your assertions.
+**Check.That** is the entry point you will use the most for your assertions.
 It supports checks for all types.
   * [All](All-types)
     * [Equality](All-types#equality-related-checks)
