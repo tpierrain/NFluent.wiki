@@ -18,4 +18,7 @@
   * [DateTime](DateTime-checks)
   * [Misc](Misc-checks): [Boolean](Misc-checks#boolean), [TimeSpan](Misc-Checks#timespan), [Stream](Misc-Checks#stream), [EventWaitHandle](Misc-checks#eventwaithandle)
 * [Check.ThatCode](Check.ThatCode)
+  * [Exception](Check.ThatCode#exceptions)
+  * [Extensions](Check.ThatCode##extensions-to-exception-checks)
+  * [Performance](Check.ThatCode#performance)
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
