@@ -47,7 +47,7 @@ Check.That(sut).HasSameSequenceOfBytesAs(new MemoryStream(new byte[]{1, 2, 3}));
 Check.That(sut).HasSameSequenceOfBytesAs(new MemoryStream(new byte[]{2, 2, 3}));
 ```
 
-# EventWaitHandler
+# EventWaitHandle
 ## IsSetWithin(_duration_, _unit_)
 Checks that the _sut_ is an **EventWaitHandler** that will be in **set** state within the given _duration_.
 Uses the [TimeUnit](types#timeunit) to express the unit of time in (of the the duration).
