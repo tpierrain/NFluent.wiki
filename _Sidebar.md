@@ -17,4 +17,5 @@
   * [IComparable](IComparable)
   * [DateTime](DateTime-checks)
   * [Misc](Misc-checks): [Boolean](Misc-checks#boolean), [TimeSpan](Misc-Checks#timespan), [Stream](Misc-Checks#stream), [EventWaitHandle](Misc-checks#eventwaithandle)
+* [Check.ThatCode](Check.ThatCode)
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
