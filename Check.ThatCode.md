@@ -15,14 +15,18 @@ Check.ThatCode( () =>
   throw new Exception();
 }).DoesNoThrow();
 ```
-## Throws<_Type_>()
+## Throws<_Type_>(), ThrowsType(_Type) _(V2.2+)_
 Checks that the code does throw an exception of type _Type_; fails if no exception or any other exception is thrown.
 ```csharp
-// This check succeeds
+// Those checks succeed
 Check.ThatCode( () =>
 {
   throw new ApplicationException("GeneralFailure");
 }).Throws<ApplicationException>();
+Check.ThatCode( () =>
+{
+  throw new ApplicationException("GeneralFailure");
+}).ThrowsType(typeof(ApplicationException>));
 // Those checks fail
 Check.ThatCode( () =>
 {
