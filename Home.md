@@ -25,7 +25,7 @@ Happy reading. Enjoy, and check your code!
   * [IComparable](IComparable)
   * [DateTime](DateTime-checks)
   * [Misc](Misc-checks): [Boolean](Misc-checks#boolean), [TimeSpan](Misc-Checks#timespan), [Stream](Misc-Checks#stream), [Enum](Misc-checks#enum), [EventWaitHandle](Misc-checks#eventwaithandle)
-* [Check.ThatCode](Check.ThatCode)
+* [Check.ThatCode, Check.ThatAsyncCode](Check.ThatCode)
   * [Exceptions](Check.ThatCode#exceptions)
   * [Extensions](Check.ThatCode##extensions-to-exception-checks)
   * [Performance](Check.ThatCode#performance)
