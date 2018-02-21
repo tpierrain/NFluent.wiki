@@ -53,4 +53,8 @@ Check.That(sut).Considering().Public.Fields.And.Private.Properties.IsEqualTo(...
 ```
 
 ### Excluding
-Allows to give the name of members that must be excluded from the checks, disregarding used selector.
+Allows to give the name of members that must be excluded from the checks. You can use dotted name to list sub members.
+```csharp
+// specify you do not want some fields
+Check.That(sut).Considering().Fields.Excluding("someField", "member.someOtherField").IsEqualTo(...);
+```
