@@ -10,5 +10,11 @@ Two reasons for that:
 Example:
 
 ```csharp
-Check.That(
+Check.That(42).As("answer").IsAfter(100)
 ```
+Will raise message: The checked [answer] is not after the reference value.
+
+                    The checked [answer]:
+                          [42]
+                    The expected [answer]: after
+                          [100]
