@@ -3,6 +3,7 @@
   * [Check entry point](NFluent's-assertions-structure)
   * [Chaining checks](chaining-checks)
   * [Customizing NFluent behaviour](Configuring-NFluent)
+* [Customizing error messages](custom-messages)
 * [Check.That](Check.That)
   * [All](All-types) ([Equality](All-types#equality-related-checks), [Type](All-types#type-related-checks))
   * [Reference types](Reference-types)
