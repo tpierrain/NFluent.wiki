@@ -30,6 +30,7 @@ Happy reading. Enjoy, and check your code!
   * [Exceptions](Check.ThatCode#exceptions)
   * [Extensions](Check.ThatCode##extensions-to-exception-checks)
   * [Performance](Check.ThatCode#performance)
+* [Extensibility](Extensibility)
 * [Check.ThatDynamic](Check.ThatDynamic)
 
 
