@@ -80,7 +80,7 @@ Still nothing is performed, so this check will always succeed.
 Let's start by taking care of the null case, i.e. we want this check to fail:
 ```csharp
  string nullString = null;
- Check.That(nullString).IsThisNumber(12);
+ Check.That(nullString).IsThisNumber(14);
 ```
 There is a constraint for that: _FailIfNull(...)_
 The code is now:
@@ -94,6 +94,9 @@ public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check,
 }
 ```
 And now, the check fails, providing an error message.
+```
+The checked string is null.
+```
 
 We can now handle the rule we want to evaluate, now we need _FailsWhen(...)_ with which we can specify our constraint (as a lambda) and the error message when it fails.
 The code is now:
@@ -102,8 +105,74 @@ public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check,
 {
   ExtensibilityHelper.BeginCheck(check)
    .FailsIfNull()
-   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}")
+   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}.")
    .EndCheck();
   return ExtensibilityHelper.BuildChainLink(check);
 }
+```
+In the error message, {0} and {1} are used as placeholders for the sut and the expected value. NFluent will determine what should be the proper expression to fill those place holders, depending on type(s) and value(s) considered.
+
+So let's see how it works with a failing test:
+```csharp
+ Check.That("12").IsThisNumber(14);
+```
+We get the following message.
+```
+The checked string does not contain the expected one.
+The checked string:
+	["12"]
+```
+As you can see, we are halfway there. NFluent properly indentified we were checking a string, but the error message assumes the expected value is another string (_expected one_) and provides no information on it.
+
+We need to specify what is the expected result, using the _Expecting(...)_ method:
+```csharp
+public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
+{
+  ExtensibilityHelper.BeginCheck(check)
+   .FailsIfNull()
+   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}.")
+   .Expecting(expected)
+   .EndCheck();
+  return ExtensibilityHelper.BuildChainLink(check);
+}
+```
+So let's see how it works with a failing test:
+```csharp
+ Check.That("12").IsThisNumber(14);
+```
+We get the following message.
+```
+The checked string does not contain the expected value.
+The checked string:
+	["12"]
+The expected value:
+	[14]
+```
+Now we have a good looking error message.
+We need to verify the check runs ok when we have the correct value:
+```csharp
+ Check.That("14").IsThisNumber(14);
+```
+No exception raised. Great!
+But we are not done yet.
+
+## Handling negation
+You need to remember that NFluent offers a _Not_ keyword that can be used to invert the checking logic.
+So let's see what happens when we try to use it.
+
+So let's see how it works with a negated failing test:
+```csharp
+ Check.That("12").Not.IsThisNumber(14);
+```
+
+No exception raised, the check is successful, as we expected.
+
+What happens if we negate a successful check?
+
+```csharp
+ Check.That("14").Not.IsThisNumber(14);
+```
+Oups, we get an _InvalidOperationException_
+```
+{System.InvalidOperationException}: 'Error message was not specified.'
 ```
