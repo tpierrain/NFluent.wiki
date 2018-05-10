@@ -19,6 +19,6 @@ And can be used like that:
 var sut = new TestedType();
 ...
 Check.That(sut).SomeCheck(12);
+```
 
 ## Checking logic
-```
