@@ -7,7 +7,7 @@ We will build a check step by step. It will check if a string represents some in
 **Prerequisite: you must be familiar with extension methods**
 
 ## General Signature
-Checks must follow a set of rules. string is a placeholder for the actual type you want to write checks for.
+Checks must follow a set of rules. For exemple, suppose you want to be able to check if a string is a specific number:
 1. It must be an extension method to the _ICheck<TestedType>_ interface.
 2. Return type should be _ICheckLink<ICheck<TestedType>>_.
 
