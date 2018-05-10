@@ -176,3 +176,26 @@ Oups, we get an _InvalidOperationException_
 ```
 {System.InvalidOperationException}: 'Error message was not specified.'
 ```
+Of course, we need to provide an exception message for the negated case. We must use the method _Negates(...)_ for that.
+
+```csharp
+public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
+{
+  ExtensibilityHelper.BeginCheck(check)
+   .FailsIfNull()
+   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}.")
+   .Expecting(expected)
+   .Negates("The {0} contains the {1} whereas it should not.")
+   .EndCheck();
+  return ExtensibilityHelper.BuildChainLink(check);
+}
+```
+Now we get an error message:
+```
+The checked string contains the expected value whereas it should not.
+The checked string:
+	["14"]
+The expected value: different from
+	[14]
+```
+We have an error message.
