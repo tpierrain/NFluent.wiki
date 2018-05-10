@@ -26,7 +26,7 @@ var sut = "12";
 Check.That(sut).IsThisNumber(14);
 ```
 
-Their can be variations for the return type, to support advanced syntax, but let's them put aside for now.
+There can be variations for the return type, to support advanced syntax, but let's them put aside for now.
 
 ## Return value
 The role of the return value is to support chaining of checks using _And_.
