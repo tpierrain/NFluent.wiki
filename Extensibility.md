@@ -15,7 +15,6 @@ ICheckLink<ICheck<TestedType>> SomeCheck(this ICheck<TestedType> check, int expe
 }
 ```
 
-
 And can be used like that:
 ```csharp
 var sut = new TestedType();
@@ -36,6 +35,7 @@ ICheckLink<ICheck<TestedType>> SomeCheck(this ICheck<TestedType> check, int expe
 {
   return ExtensibilityHelper.BuildChainLink(check);
 }
+```
 
 Now your code compile and can run. It does not check anything for course, but you can use it with _And_, such as:
 ```csharp
