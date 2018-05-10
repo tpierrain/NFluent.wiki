@@ -102,7 +102,7 @@ public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check,
 {
   ExtensibilityHelper.BeginCheck(check)
    .FailsIfNull()
-   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}");
+   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}")
    .EndCheck();
   return ExtensibilityHelper.BuildChainLink(check);
 }
