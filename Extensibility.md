@@ -192,7 +192,7 @@ public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check,
 ```
 Now we get an error message:
 ```
-The checked string contains the expected value whereas it should not.
+The checked string contains the given value whereas it should not.
 The checked string:
 	["14"]
 The expected value: different from
