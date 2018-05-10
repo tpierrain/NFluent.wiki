@@ -11,7 +11,7 @@ Checks must follow a set of rules. For exemple, suppose you want to be able to c
 1. It must be an extension method to the _ICheck<TestedType>_ interface.
 2. Return type should be _ICheckLink<ICheck<TestedType>>_.
 
-Hence, the signature of our looks like:
+Hence, the signature of our check looks like:
 ```csharp
 public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
 {
