@@ -1,162 +1,113 @@
 # Writing your own checks
-You can write your own checks, either to add checks to already supported classes or to add checks to your own classes.
-Your own checks will integrate with the existing syntax, including support for **And** and **Not** keywords, if you respect a set of simple rules.
 
-We will build a check step by step. It will check if a string represents some integer.
+## Disclaimer
+This documentation describes part of NFluent that are still in beta. Naming and API details may change before official release.
+Documentation will of course be updated to reflect the final version.
+
+## Introduction
+With NFluent, you can extend exiting assertions and write your own checks, either to add some to already supported classes or to add support for your own classes.
+Your checks will integrate with the existing syntax, including support for **And** and **Not** keywords, if you respect a set of simple rules.
+
+As an example, let's say we want a check verifying that a string contains a given number. Let's call it **IsThisNumber**.
+Here is an example of what we want to achieve.
+```csharp
+// this one is ok
+Check.That("12").IsThisNumber(12);
+// this one will fail
+Check.That("12").IsThisNumber(14);
+```
 
 **Prerequisite: you must be familiar with extension methods**
 
 ## General Signature
-Checks must follow a set of rules. For exemple, suppose you want to be able to check if a string is a specific number:
-1. It must be an extension method to the _ICheck<TestedType>_ interface.
-2. Return type should be _ICheckLink<ICheck<TestedType>>_.
-
-Hence, the signature of our check looks like:
+### Parameters
+The signature of our check must be:
 ```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
+// static class to hosts extension methods
+public static class MyChekcs
 {
-...
+  ...
+  public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> context, int expected)
+  {
+    // implementation left out for clarity
+    ...
+    return ExtensibilityHelper.BuildChainLink(context);
+  }
+  ...
 }
 ```
+The first parameter _context_ is an instance of **ICheck< string >**. It stores context information for checks, such as the _system under test_ (a.ka.sut). It will be used by helper functions in the implementation.
+The second parameter, _expected_, is the value we want to be represented by the string.
 
-And can be used like that:
-```csharp
-var sut = "12";
-...
-Check.That(sut).IsThisNumber(14);
-```
-
-There can be variations for the return type, to support advanced syntax, but let's them put aside for now.
-
-## Return value
+### Return value
 The role of the return value is to support chaining of checks using _And_.
 There is an function that will help you build the proper instance: _ExtensibilityHelper.BuildChainLink(...)_.
 It needs a single argument, which is the ICheck<T> instance received as the first argument.
-Your code should like this then:
+
 
 ```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
 {
-  return ExtensibilityHelper.BuildChainLink(check);
+  ...
+ return ExtensibilityHelper.BuildChainLink(context);
 }
 ```
+Not much to discuss there, this is just boilerplate code.
 
-Now your code compile and can run. It does not check anything for course, but you can use it with _And_, such as:
+## The check logic
+Now let's look at the full code.
 ```csharp
-var sut = "12";
-...
-Check.That(sut).IsThisNumber(14).AndIsNull();
-```
-This test will fail, as _sut_ is clearly not null. Now it is time to perform actual checks.
-
-## Writing check logic
-There is an helper interface, using a fluent API, that you should use to write the checking logic: _ICheckLogic_.
-First, you need to build an _ICheckLogic_ instance. There is an helper function for that: _ExtensibilityHelper.BeginCheck_
-It needs a single argument, which is the ICheck<T> instance received as the first argument.
-So, your code now looks like that:
-
-```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
+public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> context, int expected)
 {
-  ExtensibilityHelper.BeginCheck(check);
-  return ExtensibilityHelper.BuildChainLink(check);
+
+  ExtensibilityHelper.BeginCheck(context).
+    FailsIfNull().
+    FailsWhen( sut => sut != expected.ToString(),
+      "The {checked} does not contain the {expected}.").
+    Expecting(expected).
+    EndCheck();
+
+  return ExtensibilityHelper.BuildChainLink(context);
 }
 ```
+As you can see, the check logic is expressed as a single fluent expression, in the form of method.method.method....
 
-You use _ICheckLogic_ by specifying a set of constraints/rules in a chained fashion and you close the chain using _EndCheck_.
+Let me explain the role of each method used here.
 
-_EndCheck_ is the method that evalute constraints and rules and report the errors if the check failed.
+### BeginCheck
+```csharp
+ExtensibilityHelper.BeginCheck(context).
+```
+As the name implies, _BeginCheck_ is used to begin to describe the check logic. Under the hood, it extracts required informations from _context_ and create and _ICheckLogic< string >_ that provides the main building blocks.
 
-The code is now:
+_Note: for those who are familiar with the original extensibility helper methods, **BeginCheck** replaces both **ExtractChecker** and **ExecuteCheck**._
+### FailsIfNull()
 ```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
-{
-  ExtensibilityHelper.BeginCheck(check)
-   .EndCheck();
-  return ExtensibilityHelper.BuildChainLink(check);
-}
+FailsIfNull().
 ```
-Still nothing is performed, so this check will always succeed. 
-Let's start by taking care of the null case, i.e. we want this check to fail:
+Signals that the check must fail if the _checked string_ is null. A default error message is provided, but you can provide one if you think this is useful.
+### FailsWhen(_lambda_, error)
 ```csharp
- string nullString = null;
- Check.That(nullString).IsThisNumber(14);
-```
-There is a constraint for that: _FailIfNull(...)_
-The code is now:
-```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
-{
-  ExtensibilityHelper.BeginCheck(check)
-   .FailsIfNull()
-   .EndCheck();
-  return ExtensibilityHelper.BuildChainLink(check);
-}
-```
-And now, the check fails, providing an error message.
-```
-The checked string is null.
+ FailsWhen( sut => sut != expected.ToString(),
+            "The {checked} does not contain the {expected}.").
 ```
 
-We can now handle the rule we want to evaluate, now we need _FailsWhen(...)_ with which we can specify our constraint (as a lambda) and the error message when it fails.
-The code is now:
-```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
-{
-  ExtensibilityHelper.BeginCheck(check)
-   .FailsIfNull()
-   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}.")
-   .EndCheck();
-  return ExtensibilityHelper.BuildChainLink(check);
-}
-```
-In the error message, {0} and {1} are used as placeholders for the sut and the expected value. NFluent will determine what should be the proper expression to fill those place holders, depending on type(s) and value(s) considered.
+Signals that the check must fail when the provided _lambda_ returns true. The failure message will be generated using _error_ as a string template, where **{checked}** will be replaced by an expression describing the _sut_ and **{expected}** by an expression describing the expected value.
 
-So let's see how it works with a failing test:
+### Expecting(_expected_)
 ```csharp
- Check.That("12").IsThisNumber(14);
+Expecting(expected).
 ```
-We get the following message.
-```
-The checked string does not contain the expected one.
-The checked string:
-	["12"]
-```
-As you can see, we are halfway there. NFluent properly indentified we were checking a string, but the error message assumes the expected value is another string (_expected one_) and provides no information on it.
+Specify what was the expected value for the _sut_. This is used for error message generation.
 
-We need to specify what is the expected result, using the _Expecting(...)_ method:
+### EndCheck()
 ```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
-{
-  ExtensibilityHelper.BeginCheck(check)
-   .FailsIfNull()
-   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}.")
-   .Expecting(expected)
-   .EndCheck();
-  return ExtensibilityHelper.BuildChainLink(check);
-}
+EndCheck();
 ```
-So let's see how it works with a failing test:
-```csharp
- Check.That("12").IsThisNumber(14);
-```
-We get the following message.
-```
-The checked string does not contain the expected value.
-The checked string:
-	["12"]
-The expected value:
-	[14]
-```
-Now we have a good looking error message.
-We need to verify the check runs ok when we have the correct value:
-```csharp
- Check.That("14").IsThisNumber(14);
-```
-No exception raised. Great!
-But we are not done yet.
+Request the evaluation of failure conditions and report errors when relevant.
+Error are reported through raised exceptions. Only the first failure is reported.
 
 ## Handling negation
+Actually, the code is still missing some bits.
 You need to remember that NFluent offers a _Not_ keyword that can be used to invert the checking logic.
 So let's see what happens when we try to use it.
 
@@ -173,29 +124,29 @@ What happens if we negate a successful check?
  Check.That("14").Not.IsThisNumber(14);
 ```
 Oups, we get an _InvalidOperationException_
-```
+```csharp
 {System.InvalidOperationException}: 'Error message was not specified.'
 ```
-Of course, we need to provide an exception message for the negated case. We must use the method _Negates(...)_ for that.
-
+Of course, we need to provide an exception message for the negated case. Let me fix the code for you:
 ```csharp
-public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> check, int expected)
+public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> context, int expected)
 {
-  ExtensibilityHelper.BeginCheck(check)
+  ExtensibilityHelper.BeginCheck(context)
    .FailsIfNull()
-   .FailsWhen( sut => sut != expected.ToString(), "The {0} does not contain the {1}.")
+   .FailsWhen( sut => sut != expected.ToString(),
+     "The {checked} does not contain the {expected}.")
    .Expecting(expected)
-   .Negates("The {0} contains the {1} whereas it should not.")
+   .Negates("The {checked} contains the {expected} whereas it should not.")
    .EndCheck();
-  return ExtensibilityHelper.BuildChainLink(check);
+
+  return ExtensibilityHelper.BuildChainLink(context);
 }
 ```
-Now we get an error message:
+### Negates(_message_)
+```csharp
+.Negates("The {checked} contains the {expected} whereas it should not.")
 ```
-The checked string contains the given value whereas it should not.
-The checked string:
-	["14"]
-The expected value: different from
-	[14]
-```
-We have an error message.
+Specify the message template when the check fails in negated mode , i.e. after the _Not_ keyword.
+
+## And we're done
+This page covers the methods used to build most of the checks you may need. **NFluent** supports more complex failure condition and elaborate checks. You will find them describe in the [Advanced checks](advanced_checks) page.
