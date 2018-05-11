@@ -24,4 +24,5 @@
   * [Performance](Check.ThatCode#performance)
 * [Check.ThatDynamic](Check.ThatDynamic)
 * [Extensibility](Extensibility)
+  *[Advanced Checks](advanced-checks)
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
