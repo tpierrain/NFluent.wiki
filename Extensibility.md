@@ -149,4 +149,4 @@ public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> contex
 Specify the message template when the check fails in negated mode , i.e. after the _Not_ keyword.
 
 ## And we're done
-This page covers the methods used to build most of the checks you may need. **NFluent** supports more complex failure condition and elaborate checks. You will find them describe in the [Advanced checks](advanced checks) page.
+This page covers the methods used to build most of the checks you may need. **NFluent** supports more complex failure condition and elaborate checks. You will find them describe in the [Advanced checks](advanced-checks) page.
