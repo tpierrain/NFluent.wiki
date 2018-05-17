@@ -30,4 +30,13 @@ ICheckLogic<T> FailWhen(Func<T, bool> predicate, string errorMessage, MessageOpt
 ```
 Where:
 - _predicate_: function that will received the _sut_ and must returns true when the check must fail.
-- _errorMessage_: error message template, using ```{checked}``` and ```{expected}```as placeholders for the _sut_ and the provided expected value (if any).
+- _errorMessage_: error message template, using ```{checked}``` and ```{expected}```as placeholders for the _sut_ and the provided _expected_ value (if any).
+- _option_: flag enumeration that allows to specify options for error message structure. See below.
+
+### MessageOptions
+Enumeration that is used to specify options for error message generation. Values are flags and can be combined:
+- ```MessageOptions.None```: error message is generated with an error message, a standard description bloc for the checked value and a standard description bloc for the expected value, if one is provided
+- ```MessageOptions.NoCheckedBlock```: prevent the creation of a description bloc for the _checked_ value. Should be use when error message is explicit enough, for example when the checked value is null.
+- ```MessageOptions.NoExpectedBlock```: prevent the creation of a description bloc for the _exptected_ value. Should be use when error message is explicit enough, for example when the expected and checked value are equal.
+- ```MessageOptions.ForceType```: ensure that explicit type information is provided for _checked_ and _expected_ blocs.
+- ```MessageOptions.WithHash```: ensure that has values are provided for _checked_ and _expected_ blocs.
