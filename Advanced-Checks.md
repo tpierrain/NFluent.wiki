@@ -47,8 +47,18 @@ Shorthand to take care of the case when the _sut_ is null. Signature:
 ICheckLogic<T> FailIfNull<T>(string error = "The {0} is null.");
 ...
 // example
-FailIfNull()
+FailIfNull();
 ```
 
 ## Providing context for error messages
 ### DefineExpectedValue
+Specify the expected result of the check as a value; you can provide extra description to make it more specific. Signature:
+```csharp
+ICheckLogic<T> DefineExpectedValue<TU>(TU expected, string comparison = null, 
+    string negatedComparison = "different from");
+```
+where 
+- _expected_ is the expected value
+- _comparison_ is an expression that will be added after the Expected block label
+- _negatedComparison_ is an expression that will be added after the Expected block label when the check is Negated.
+
