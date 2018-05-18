@@ -18,7 +18,7 @@ Where each **Rulexx(...)** is an helper function that:
 - defines a rule to check
 - or provides details for error messages
 
-## Helper Functions
+## Fail conditions
 ### FailWhen
 Describes a situation where the check should faild. Signature:
 ```csharp
@@ -41,4 +41,14 @@ Enumeration that is used to specify options for error message generation. Values
 - ```MessageOptions.ForceType```: ensure that explicit type information is provided for _checked_ and _expected_ blocs.
 - ```MessageOptions.WithHash```: ensure that hash values are provided for _checked_ and _expected_ blocs.
 
-### 
+### FailIfNull
+Shorthand to take care of the case when the _sut_ is null. Signature:
+```csharp
+ICheckLogic<T> FailIfNull<T>(string error = "The {0} is null.");
+...
+// example
+FailIfNull()
+```
+
+## Providing context for error messages
+### DefineExpectedValue
