@@ -39,4 +39,4 @@ Enumeration that is used to specify options for error message generation. Values
 - ```MessageOptions.NoCheckedBlock```: prevent the creation of a description bloc for the _checked_ value. Should be use when error message is explicit enough, for example when the checked value is null.
 - ```MessageOptions.NoExpectedBlock```: prevent the creation of a description bloc for the _exptected_ value. Should be use when error message is explicit enough, for example when the expected and checked value are equal.
 - ```MessageOptions.ForceType```: ensure that explicit type information is provided for _checked_ and _expected_ blocs.
-- ```MessageOptions.WithHash```: ensure that has values are provided for _checked_ and _expected_ blocs.
+- ```MessageOptions.WithHash```: ensure that hash values are provided for _checked_ and _expected_ blocs.
