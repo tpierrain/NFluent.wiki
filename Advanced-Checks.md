@@ -52,13 +52,65 @@ FailIfNull();
 
 ## Providing context for error messages
 ### DefineExpectedValue
-Specify the expected result of the check as a value; you can provide extra description to make it more specific. Signature:
+Specify the expected result of the check as a value; you can provide extra description text to make it more specific. This method should cover most use cases.
+Signature:
 ```csharp
-ICheckLogic<T> DefineExpectedValue<TU>(TU expected, string comparison = null, 
-    string negatedComparison = "different from");
+ICheckLogic<T> DefineExpectedValue<TU>(TU expected, string comparison = null, string negatedComparison = "different from");
 ```
-where 
+**where** 
 - _expected_ is the expected value
 - _comparison_ is an expression that will be added after the Expected block label
 - _negatedComparison_ is an expression that will be added after the Expected block label when the check is Negated.
+
+This method will add a description block to the error message. It follows this pattern:
+
+***
+
+The expected value: [_comparison_|_negatedComparison_]
+
+  _expectedvalue_ [of type: [_Type_]] [with HashCode: [_hashcode_]]
+
+***
+
+### DefineExpectedValues
+Specify the expected result of the check as a list of values; you can provide extra description text to make it more specific. This method should be used when multiple values are expected, or a value within a list (of values).
+Signature:
+```csharp
+ICheckLogic<T> DefineExpectedValues(IEnumerable values, long count, string expectedLabel = null, string negatedLabel = "different from");
+```
+**where** 
+- _values_ is the list of expected values
+- _count_ is the number of  expected values
+- _comparison_ is an expression that will be added after the Expected block label
+- _negatedComparison_ is an expression that will be added after the Expected block label when the check is Negated.
+
+This method will add a description block to the error message. It follows this pattern:
+
+***
+
+The expected values: [_comparison_|_negatedComparison_]
+
+  _values_ (_count_ item[s])  [of type: [_Type_]] [with HashCode: [_hashcode_]]
+
+***
+
+
+### DefineExpectedType
+Specify the expected result of the check as an instance of an expected type; you can provide extra description text to make it more specific.
+Signature:
+```csharp
+ICheckLogic<T> DefineExpectedType(Type type);
+```
+**where** 
+- _type_ is the expected type
+
+This method will add a description block to the error message. It follows this pattern:
+
+***
+
+The expected value: [different from]
+
+ an instance of type: [_Type_]
+
+***
 
