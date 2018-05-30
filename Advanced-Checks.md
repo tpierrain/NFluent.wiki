@@ -94,8 +94,8 @@ The expected values: [_comparison_|_negatedComparison_]
 
 ***
 
-### SetValuesIndex
-This is a companion method to DefineExpectedValues. Long enumerations are truncated to prevent having error messages that are too long. **SetValuesIndex** specificies which index is of interest. When used, NFluent error message will displays an extract of the enumerable that is centered on this index (e.g: value[index-2], value[index-1], **value[index]**, value[index +1], value[index +2])
+#### SetValuesIndex
+This is a companion method to **DefineExpectedValues**. Long enumerations are truncated to prevent having error messages that are too long. **SetValuesIndex** specificies which index is of interest. When used, NFluent error message will displays an extract of the enumerable that is centered on this index (e.g: value[index-2], value[index-1], **value[index]**, value[index +1], value[index +2])
 Signature:
 ```csharp
 ICheckLogic<T> SetValuesIndex(long index);
