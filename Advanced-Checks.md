@@ -120,3 +120,23 @@ The expected value: [different from]
 
 ***
 
+### ComparingTo
+Specify the expected result of the check as a value; you can provide extra description text to make it more specific. This method should cover most use cases.
+Signature:
+```csharp
+ICheckLogic<T> ComparingTo<TU>(TU other, string comparison, string negatedComparison);
+```
+**where** 
+- _expected_ is the expected value
+- _comparison_ is an expression that will be added after the Expected block label
+- _negatedComparison_ is an expression that will be added after the Expected block label when the check is Negated.
+
+This method will add a description block to the error message. It follows this pattern:
+
+***
+
+The given value: [_comparison_|_negatedComparison_]
+
+  _expectedvalue_ [of type: [_Type_]] [with HashCode: [_hashcode_]]
+
+***
