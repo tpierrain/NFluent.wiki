@@ -60,8 +60,8 @@ public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> contex
 {
 
   ExtensibilityHelper.BeginCheck(context).
-    FailsIfNull().
-    FailsWhen( sut => sut != expected.ToString(),
+    FailIfNull().
+    FailWhen( sut => sut != expected.ToString(),
       "The {checked} does not contain the {expected}.").
     DefineExpectedValue(expected).
     EndCheck();
@@ -80,14 +80,14 @@ ExtensibilityHelper.BeginCheck(context).
 As the name implies, _BeginCheck_ is used to begin to describe the check logic. Under the hood, it extracts required informations from _context_ and create and _ICheckLogic< string >_ that provides the main building blocks.
 
 _Note: for those who are familiar with the original extensibility helper methods, **BeginCheck** replaces both **ExtractChecker** and **ExecuteCheck**._
-### FailsIfNull()
+### FailIfNull()
 ```csharp
-FailsIfNull().
+FailIfNull().
 ```
 Signals that the check must fail if the _checked string_ is null. A default error message is provided, but you can provide one if you think this is useful.
-### FailsWhen(_lambda_, error)
+### FailWhen(_lambda_, error)
 ```csharp
- FailsWhen( sut => sut != expected.ToString(),
+ FailWhen( sut => sut != expected.ToString(),
             "The {checked} does not contain the {expected}.").
 ```
 
@@ -132,19 +132,19 @@ Of course, we need to provide an exception message for the negated case. Let me 
 public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> context, int expected)
 {
   ExtensibilityHelper.BeginCheck(context)
-   .FailsIfNull()
-   .FailsWhen( sut => sut != expected.ToString(),
+   .FailIfNull()
+   .FailWhen( sut => sut != expected.ToString(),
      "The {checked} does not contain the {expected}.")
-   .Expecting(expected)
-   .Negates("The {checked} contains the {expected} whereas it should not.")
+   .DefineExpectedValue(expected)
+   .OnNegate("The {checked} contains the {expected} whereas it should not.")
    .EndCheck();
 
   return ExtensibilityHelper.BuildChainLink(context);
 }
 ```
-### Negates(_message_)
+### OnNegate(_message_)
 ```csharp
-.Negates("The {checked} contains the {expected} whereas it should not.")
+.OnNegate("The {checked} contains the {expected} whereas it should not.")
 ```
 Specify the message template when the check fails in negated mode , i.e. after the _Not_ keyword.
 
