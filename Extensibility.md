@@ -63,7 +63,7 @@ public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> contex
     FailsIfNull().
     FailsWhen( sut => sut != expected.ToString(),
       "The {checked} does not contain the {expected}.").
-    Expecting(expected).
+    DefineExpectedValue(expected).
     EndCheck();
 
   return ExtensibilityHelper.BuildChainLink(context);
@@ -93,9 +93,9 @@ Signals that the check must fail if the _checked string_ is null. A default erro
 
 Signals that the check must fail when the provided _lambda_ returns true. The failure message will be generated using _error_ as a string template, where **{checked}** will be replaced by an expression describing the _sut_ and **{expected}** by an expression describing the expected value.
 
-### Expecting(_expected_)
+### DefineExpectedValue(_expected_)
 ```csharp
-Expecting(expected).
+DefineExpectedValue(expected).
 ```
 Specify what was the expected value for the _sut_. This is used for error message generation.
 
