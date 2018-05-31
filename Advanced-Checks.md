@@ -140,3 +140,16 @@ The given value: [_comparison_|_negatedComparison_]
   _expectedvalue_ [of type: [_Type_]] [with HashCode: [_hashcode_]]
 
 ***
+
+## Refining error messages when the check is negated
+### OnNegateWhen(...)
+Specify an error message when the check is negated and some user defined conditions are met.
+Signature:
+```csharp
+ICheckLogic<T> OnNegateWhen(Func<T, bool> predicate, string error, MessageOption option = MessageOption.None)
+```
+
+```csharp
+.OnNegateWhen((sut) => sut == null, "The {checked} is null, where as it must contain at least one element.", MessageOption.NoCheckedBlock)
+
+```
