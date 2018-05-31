@@ -50,6 +50,21 @@ ICheckLogic<T> FailIfNull<T>(string error = "The {0} is null.");
 FailIfNull();
 ```
 
+### Fail
+Ensure the check should always fail. This method is typically used within the **Analyze** method lambda.
+Signature:
+```csharp
+ICheckLogic<T> Fail(string errorMessage, MessageOptions option = MessageOptions.None);
+```
+Where:
+- _errorMessage_: error message template, using ```{checked}``` and ```{expected}```as placeholders for the _sut_ and the provided _expected_ value (if any).
+- _option_: flag enumeration that allows to specify options for error message structure. See above.
+```
+ ...
+ Fail( "The {checked} is even, whereas it should be odd.");
+```
+
+
 ## Providing context for error messages
 ### DefineExpectedValue
 Specify the expected result of the check as a value; you can provide extra description text to make it more specific. This method should cover most use cases.
@@ -146,10 +161,15 @@ The given value: [_comparison_|_negatedComparison_]
 Specify an error message when the check is negated and some user defined conditions are met.
 Signature:
 ```csharp
-ICheckLogic<T> OnNegateWhen(Func<T, bool> predicate, string error, MessageOption option = MessageOption.None)
+ICheckLogic<T> OnNegateWhen(Func<T, bool> predicate, string error, MessageOption options = MessageOption.None)
 ```
-
+**where** 
+- _predicate_ is a function that returns true when the conditions are met (for the specific message)
+- _error_ is the error message template to use when the check is negated and the coditions are met.
+- _options_ are the options for error message genetarion (see MessageOptions above).
+Example
 ```csharp
 .OnNegateWhen((sut) => sut == null, "The {checked} is null, where as it must contain at least one element.", MessageOption.NoCheckedBlock)
 
 ```
+This generates an error message when the check is negated and the _sut_ is null.
