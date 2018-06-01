@@ -64,6 +64,18 @@ Where:
  Fail( "The {checked} is even, whereas it should be odd.");
 ```
 
+## Building complex error message
+### Analyze
+Allow to execute arbitrary lambda to implement complex checks.
+Methods presented here provide limited flexibility in error message generation: you can have a specific error message depending on the failure cause, but messages themselves are static.
+But it is often useful to generate error messages based on the _sut_, such as listing missing entries in an enumeration.
+
+Signature:
+```csharp
+ICheckLogic<T> Analyze(Action<T, ICheckLogic<T>> action);
+```
+**where** 
+- _action_ is a provided lambda
 
 ## Providing context for error messages
 ### DefineExpectedValue
