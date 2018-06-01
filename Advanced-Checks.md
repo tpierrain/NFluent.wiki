@@ -75,7 +75,28 @@ Signature:
 ICheckLogic<T> Analyze(Action<T, ICheckLogic<T>> action);
 ```
 **where** 
-- _action_ is a provided lambda
+- _action_ is a provided lambda that will be called with the sut and an _ICheckLogic<T>_ instance.
+
+Example:
+```csharp
+public static ICheckLink<ICheck<DateTime>> IsInSameMonthAs(this ICheck<DateTime> check, DateTime other)
+{
+        ExtensibilityHelper.BeginCheck(check).
+        Analyze((sut, test) =>
+        {
+            if (sut.Month != other.Month)
+            {
+                test.Fail($"The {{0}} has a different month than the {{1}} (actual: {sut.Month}, expected: {other.Month})");
+            }
+        })
+        ComparingTo(other, "same month", "different month")
+        OnNegate("The {0} has the same month as the {1} whereas it must not.").
+        EndCheck();
+            
+    return ExtensibilityHelper.BuildCheckLink(check);
+}
+
+```
 
 ## Providing context for error messages
 ### DefineExpectedValue
