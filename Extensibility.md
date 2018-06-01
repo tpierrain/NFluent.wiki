@@ -1,6 +1,8 @@
 # Writing your own checks
 
 ## Disclaimer
+The method presented here apply from version 2.3. Another, older, extensibility mechanism still exists, but it is lower level and provide only rudimentary help.
+
 This documentation describes part of NFluent that are still in beta. Naming and API details may change before official release.
 Documentation will of course be updated to reflect the final version.
 
@@ -131,13 +133,13 @@ Of course, we need to provide an exception message for the negated case. Let me 
 ```csharp
 public static ICheckLink<ICheck<string>> IsThisNumber(this ICheck<string> context, int expected)
 {
-  ExtensibilityHelper.BeginCheck(context)
-   .FailIfNull()
-   .FailWhen( sut => sut != expected.ToString(),
-     "The {checked} does not contain the {expected}.")
-   .DefineExpectedValue(expected)
-   .OnNegate("The {checked} contains the {expected} whereas it should not.")
-   .EndCheck();
+  ExtensibilityHelper.BeginCheck(context).
+   FailIfNull().
+   FailWhen( sut => sut != expected.ToString(),
+     "The {checked} does not contain the {expected}.").
+   DefineExpectedValue(expected).
+   OnNegate("The {checked} contains the {expected} whereas it should not.").
+   EndCheck();
 
   return ExtensibilityHelper.BuildChainLink(context);
 }
