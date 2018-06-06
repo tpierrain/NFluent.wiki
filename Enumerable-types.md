@@ -73,14 +73,14 @@ Check.That(integers).ContainsExactly(3, 5, 666);
 // this check fails
 Check.That(integers).ContainsExactly(3, 5, 666, 0);
 ```
-## ContainsNoDuplicateTime()
+## ContainsNoDuplicateItem()
 Checks that _sut_ contains no duplicate items. Fails it contains an item (or more) that is equal to another item.
 
 ```csharp
 // this check succeeds
-Check.That(new[] {3, 5, 666 }).ContainsNoDuplicateTime();
+Check.That(new[] {3, 5, 666 }).ContainsNoDuplicateItem();
 // this check fails
-Check.That(new[] {3, 5, 5, 666 }).ContainsNoDuplicateTime();
+Check.That(new[] {3, 5, 5, 666 }).ContainsNoDuplicateItem();
 ```
 ## IsOnlyMadeOf(...)
 Checks that _sut_ contains all provided entries and no other, disregarding duplicated. Fails if any entry is absent from the enumeration or if the enumeration contains extra entries.
