@@ -36,6 +36,21 @@ Check.That(new int[1]).IsNullOrEmpty();
 ```
 # Checks on content
 
+## IsEquivalentTo(...)
+Checks that _sut_ has the expected content, disregarding the order of items. Fails if any entry is missing or not expected.
+
+```csharp
+var integers = new[] { 1, 2, 3};
+// this check succeeds
+Check.That(integers).IsEquivalentTo(1, 2, 3);
+// this check succeeds
+Check.That(integers).IsEquivalentTo(3, 2, 1);
+// this check fails
+Check.That(integers).IsEquivalentTo(3, 2);
+// this check fails
+Check.That(integers).IsEquivalentTo(3, 2, 1, 0);
+```
+
 
 ## Contains(...)
 Checks that _sut_ contains all provided entries. Duplicates value are allowed. Fails if any entry is absent from the enumeration.
