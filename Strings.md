@@ -69,7 +69,7 @@ Check.That("This is a TEST").IsEqualIgnoringCase("this is a test");
 Check.That("this is a test").IsEqualIgnoringCase("this");
 ```
 ## IsOneOf(_expected_, _otherExpected_, ...)
-Checks that the _sut_ is one of the _expected_strings; fails otherwise.
+Checks that the _sut_ is one of the _expected_ strings; fails otherwise.
 ```csharp
 // this check succeeds
 Check.That("correct").IsOneOf("ok", "valid", "correct");
@@ -93,6 +93,16 @@ Checks that the _sut_ does **not match** the _expected_ regular expression, fail
 Check.That("peas").DoesNotMatch("p([a-z]+)ch");
 // this check fails
 Check.That("peas").DoesNotMatch("p([a-z]+)ch");
+```
+
+## MatchesWildcards(_expression_)
+Checks that the _sut_ matches the _expected_ wildcards expression, fails if not. As a reminder
+wildcards are '?' for any (non space) character and '*' for 0 or more (non space) characters.
+```csharp
+// this check succeeds
+Check.That("peaches for the win").MatchesWildcards("peach*");
+// this check fails
+Check.That("peas for the win").MatchesWildcards("peach*");
 ```
 # Extension
 ## AsLines()
