@@ -97,7 +97,7 @@ Check.That("peas").DoesNotMatch("p([a-z]+)ch");
 
 ## MatchesWildcards(_expression_)
 Checks that the _sut_ matches the _expected_ wildcards expression, fails if not. As a reminder
-wildcards are '?' for any (non space) character and '*' for 0 or more (non space) characters.
+wildcards are '?' for any signle character and '*' for 0 or more characters.
 ```csharp
 // this check succeeds
 Check.That("peaches for the win").MatchesWildcards("peach*");
