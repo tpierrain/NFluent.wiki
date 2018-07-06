@@ -15,6 +15,10 @@ var myItem = new Myclass();
 Check.That(myItem).IsInstanceOf<MyClass>();
 
 ```
+If you want to perform checks on a **Type**, you can use the parameterless overload, such as:
+```csharp
+Check.That<MyClass>().IsInstanceOf<Type>();
+```
 
 # Check.ThatCode
 This one must be used to test portion of code or a delegate. Example:
@@ -27,7 +31,7 @@ Check.ThatCode ( () =>
    ).Throws<ApplicationException>();
 ```
 # Check.ThatAsyncCode
-This one must be used to test asynchronous code/delegate lambda.
+This one must be used to test asynchronous code/delegate lambda. Since V2.3, you can also use **Check.ThatCode()** for asynchronous code.
 
 # Check.ThatDynamic
 This one must be used to capture _dynamics_ type, otherwise you will have compilation errors due to how dynamic types are implemented in .Net.
