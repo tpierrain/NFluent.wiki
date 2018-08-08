@@ -206,7 +206,7 @@ Check.That(integers).HasElementThatMatches( x => x < 0);
 ```
 
 ## ContainsOnlyElementThatMatches(predicate)
-Checks that _sut_ contains one entry for which the predicate is true. Fails otherwise.
+Checks that _sut_ contains only entry for which the predicate is true. Fails otherwise.
 
 _Can be followed by Which()._
 
