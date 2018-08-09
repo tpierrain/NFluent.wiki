@@ -205,16 +205,14 @@ Check.That(integers).HasElementThatMatches( x => x % 2 == 0).Which().IsEqualTo(2
 Check.That(integers).HasElementThatMatches( x => x < 0);
 ```
 
-## ContainsOnlyElementThatMatches(predicate)
-Checks that _sut_ contains only entry for which the predicate is true. Fails otherwise.
-
-_Can be followed by Which()._
+## ContainsOnlyElementsThatMatch(predicate)
+Checks that _sut_ contains only entries for which the predicate is true. Fails otherwise.
 
 ```csharp
 var integers = new[] {2, 6};
 // those checks succeed (at least one even entry)
-Check.That(integers).ContainsOnlyElementThatMatches( x => x % 2 == 0);
-Check.That(integers).ContainsOnlyElementThatMatches( x => x % 2 == 0).Which().IsEqualTo(2);
+Check.That(integers).ContainsOnlyElementsThatMatch( x => x % 2 == 0);
+Check.That(integers).ContainsOnlyElementsThatMatch( x => x % 2 == 0).Which().IsEqualTo(2);
 // this check fails
-Check.That(integers).ContainsOnlyElementThatMatches( x => x < 0);
+Check.That(integers).ContainsOnlyElementThatsMatch( x => x < 0);
 ```
