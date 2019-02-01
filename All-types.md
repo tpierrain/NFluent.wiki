@@ -49,10 +49,16 @@ Checks if the given value is an instance of the specified type, fails otherwise.
 ```csharp
 var sut = "myResult";
 // Those one succeed
-Check.That(sut).IsInstanceOf<string>();
+Check.That(sut.IsInstanceOf<string>();
 Check.That(sut).IsInstanceOfType(typeof(string));
 // This one fails
 Check.That(sut).IsInstanceOf<int>();
+```
+_You can use Which() keyword to add checks (behaves like a cast)._ 
+```csharp
+var sut = "myResult";
+// Those one succeed
+Check.That((object)sut).IsInstanceOf<string>().Which().IsEqualIgnoringCase("MYResult");
 ```
 ## IsNotInstanceOf\<Type\>(), IsNotInstanceOfType(type)
 
