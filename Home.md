@@ -18,6 +18,7 @@ Happy reading. Enjoy, and check your code!
   * [Members based](Member-based)
   * [IEnumerable](enumerable-types) ([Properties](Enumerable-types#checks-on-properties), [Content](Enumerable-types#checks-on-content), [Elements](Enumerable-types#checks-on-element))
     * [Extensions](Enumerable-types#contains-check-extension)
+    * [Elements](Enumerable-types#checks-on-element)
   * [String](strings) ([Properties](Strings#checks-on-properties), [Content](Strings#checks-on-content), [RegExp](Strings#regular-expression-checks) )
     * [AsLines](Strings#extension)
   * [Numeric Type](Numeric-types)([Properties](Numeric-types#properties), [Comparisons](Numeric-types#comparison-checks), [Floating](Numeric-types#floating-checks))
@@ -26,12 +27,14 @@ Happy reading. Enjoy, and check your code!
   * [IComparable](IComparable)
   * [DateTime](DateTime-checks)
   * [Misc](Misc-checks): [Boolean](Misc-checks#boolean), [TimeSpan](Misc-Checks#timespan), [Stream](Misc-Checks#stream), [Enum](Misc-checks#enum), [EventWaitHandle](Misc-checks#eventwaithandle)
-* [Check.ThatCode, Check.ThatAsyncCode](Check.ThatCode)
+* [Check.ThatCode](Check.ThatCode)
   * [Exceptions](Check.ThatCode#exceptions)
   * [Extensions](Check.ThatCode##extensions-to-exception-checks)
   * [Performance](Check.ThatCode#performance)
-* [Extensibility](Extensibility)
 * [Check.ThatDynamic](Check.ThatDynamic)
-
-
+* [Extensibility](Extensibility)
+  * [Advanced Checks](advanced-checks)
+* [Auxiliary types](types) ([TimeUnit](types#timeunit))
+* [Mocks](Mocks)
+* [Changelog](Changelog)
 NFluent is now listed on [Awesome.net](https://dotnet.libhunt.com/project/nfluent). Show some NFluent's love and post testimonies!
