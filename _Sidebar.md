@@ -10,6 +10,7 @@
   * [Members based](Member-based)
   * [IEnumerable](enumerable-types) ([Properties](Enumerable-types#checks-on-properties), [Content](Enumerable-types#checks-on-content), [Elements](Enumerable-types#checks-on-element))
     * [Extensions](Enumerable-types#contains-check-extension)
+    * [Element](Enumerable-types##checks-on-element)
   * [String](strings) ([Properties](Strings#checks-on-properties), [Content](Strings#checks-on-content), [RegExp](Strings#regular-expression-checks) )
     * [AsLines](Strings#extension)
   * [Numeric Type](Numeric-types)([Properties](Numeric-types#properties), [Comparisons](Numeric-types#comparison-checks), [Floating](Numeric-types#floating-checks))
