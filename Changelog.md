@@ -1,6 +1,129 @@
 # Introduction
 This page is a simple copy paste of the the package readme. It will provide you with details regarding when issues were fixed and features added.
 
+---------------
+# V 2.4.0
+### Main feature: Custom explicit error message
+You can now provides explicit error messages for each check, thanks to **WithCustomMessage**. E.g:
+Check.WithCustomMessage("Ticket must be valid at this stage").That(ticket.Status).IsEqualTo(Status.Valid);
+This feature has often been requested  and we are happy to finaly deliver it, but please keep on
+naming your test methods properly.
+Custom error messages are not avaible for dynamic types.
+
+### New checks
+* IsInAscendingOrder: checks if an IEnumerable is sorted in ascending orders, it accepts an optional comparer instance
+* IsInDescendingOrder:  checks if an IEnumerable is sorted in descending orders, it accepts an optional comparer instance
+* IsSubSetOf: checks if an IEnumerable is a subset of another collection.
+* IsInstanceOf<Type>(): now supports the Which() keyword so you may use checks specific to the asserted type.
+
+### Improvements
+* Truncation default length for message is now 20Ko as an experiment. Please bring feedback. You can still adjust 
+* default truncation with the Check.StringTruncationLength property
+* Multidimensional arrays are properly reported in error messages, respecting index structure.
+* Sourcelink (Net Core 2.1+ and Net Standard 2.0): you can debug through NFluent code using Sourcelink on Core 2.1 projects
+
+### Fixes
+* As now works with Not (and vice versa).
+* Exception when using HasElementThatMatches or ContainsOnlyElementsThatMatch on arrays, and possibly
+other enumerable types.
+* Exception when using multidimensional arrays (such as  int[2,5]) with Considering/HasFiedsWithSameValueAs.
+* false Negative when comparing multidimensionnal arrays, e.g.: int[3,5] was equal to int[5,3] and with int[15].
+* Exception when reporting strings containing braces.
+### GitHub Issues
+* #255, #38, #166, #258, #259, #260, #261, #262, #264, #265
+---------------
+## V 2.3.1
+### Fixes
+* NullReferenceException on failed check using xUnit and NetCore
+### GitHub Issues
+* #251
+---------------
+## V 2.3.0
+### Main feature: redesigned extensibility
+One of the fundamental features of NFluent is that you can add your own checks.
+Articles explained how to do that, but syntax was still too cumbersome 
+for our taste. This version brings major improvements detailed here:
+
+* Simplified support for creating custom checks thanks to new helper methods
+and classes (see https://github.com/tpierrain/NFluent/wiki/Extensibility)
+* Customisation of error reporting: by default, any check failure is reported
+by raising an exception. You can now provide your own reporting system. You need to provide an implementation
+of IErrorReporter interface, and specify you want to use it by setting the Check.Reporter interface.
+
+### Other New features(s)
+* IsNullOrWhiteSpace: checks if a string is null, empty or contains only white space(s).
+* IReadOnlyDictionary (_Net 4.5+_)
+  * ContainsKey, ContainsValue, ContainsPair are supported.
+* async method/delegates
+  * Check.ThatCode now supports _async_ methods/delegates transparently.
+* Check expression now provides the result as a string. I.e Check.That(true).IsTrue().ToString() returns "Success".
+* New check: IsDefaultValue, which fails if the sut is not the default value for its type: null for ref types, 0 for value types.
+* New check: ContainsNoDuplicateItem for enumerable, that fails if it contains a dupe.
+* New check: IsEquivalentTo for enumerable, that checks if its contents match an expected content, disregarding order.
+* New check: DoesNotContainNull for enumerable, that fails if an entry is null.
+* New check: IsAnInstanceOfOneOf that checks if the sut is of one of expected types.
+* New check: IsNotAnInstanceOfThese that checks if the sut type is different from a list of forbidden types.
+* New check: DueToAnyFrom(...) that checks that an exception has been triggered by another exception from a list of possible types.
+
+### Fixes
+ * Check.ThatCode(...).Not.Throws\<T\>() may throw an InvalidCastException when thrown exception is not T.
+ * Extension checks to Throw\<\>, ThrowType or ThrowAny raise an exception when used with Not as it does not make sense.
+ * Which() raises an exception when used on a negated check (Not).
+ * Fix exception when using Considering and indexed properties.
+ * Fix loss of type when using Contains and ContainsExactly. This restores fluentness for IEnumerable<T> types.
+ Fixed error messages for double (and float) equality check that reported checked value in place of the expected one.
+ * Fixed error messages for Check.That(TimeSpan).IsGreaterThan
+ * False positive whith Considering() or HasFieldsWithSameValues when haing ints and enum attributes with the same value.
+
+### Changes
+* Improved error messages
+  * ContainsOnlyElementsThatMatch: now provides the index and value of the first failing value.
+  * IsOnlyMadeOf: improved error messages
+  * DateTime checks: revamped all messages
+  * Enum: error message on enum types now use 'enum' instead of 'value'.
+  * IsInstanceOf: be more specific regarding types
+  * Considering()...IsNull/IsNotNull: error messages specify member triggering the failure.
+* Breaking
+  * Added automatic conversion between decimal and other numerical types. Check.That(100M).IsEqualTo(100) no longer fails.
+  * Removed Failure method from IChecker interface
+ 
+### GitHub Issues
+* #228, #227, #222, #223, #217, #230, #232, 
+* #236, #238, #242, #243, #244, #245, #246,
+* #231, #247, #161, #249
+---------------
+# V 2.2.0
+Flexible property and field based comparison is now available. Examples:
+* Check.That(sut)**.Considering().Public.Properties**.IsEqualTo(expected);
+* Check.That(sut)**.Considering().Public.Fields.And.Public.Properties**.IsEqualTo(expected);
+* Check.That(sut)**.Considering().Public.Fields.Excluding("coordX", "child.address")**.IsEqualTo(expected);
+Syntax is:
+* Check.That(sut)**.Considering().(Public|NonPublic|All).(Fields.Properties)[.And.(Public|NonPublic|All).(Fields.Properties)][Excluding("fielda", "sub.fieldb")]**.IsEqualTo(expected);
+* **Considering()** is supported by: _IsEqualTo(), IsNotEqualTo(), AsSameValueAs(), HasDifferentValueThan(), IsInstanceOf\<type\>()_ [checks if fields/properties are present],
+_IsNotInstanceOf\<type\>()_,  _HasSameValueAs()_, _IsSameReferenceAs(), _IsDistinctFrom()_, _HasDifferentValueThan()_
+
+### New feature(s)
+* **Object**
+  * New check **IsInstanceOfType(Type type)** which is equivalent to *IsInstanceOf\<type\>()*, in a non generic form for parameteriSed tests.
+  * New check **IsNoInstanceOfType(Type type)** which is equivalent to *IsNotInstanceOf\<type\>()*, in a non generic form for parameteriSed tests.
+  * New check **InheritsFromType(Type type)** which is equivalent to *InheritsFrom\<type\>()*, in a non generic form for parameterised tests.
+* **Enum**
+  - New check **HasFlag(xxx)** that checks if a flag is present in an enum value.
+* **Code**
+  * New check **ThrowsType(Type type)** which is equivalent to *Throws\<type\>*, in a non generic form for parameterised tests.
+
+### Changes
+* Improved error messages for missing fields(and properties) for reflection based checks.
+
+### Fixes
+* Fix issue with overloaded member/properties for HasFieldswithSameValues(...) (#219)
+ 
+### GitHub Issues
+* #219, #218, #216, #215, #214, #121
+---------------
+# V 2.1.1
+Bug fix(es):
+* fix issue #215: null reference exception triggered by HasFields... on null interface fields.
 --------------
 # V 2.1.0
 New feature(s):
