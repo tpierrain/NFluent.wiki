@@ -51,7 +51,6 @@ Check.That(integers).IsEquivalentTo(3, 2);
 Check.That(integers).IsEquivalentTo(3, 2, 1, 0);
 ```
 
-
 ## Contains(...)
 Checks that _sut_ contains all provided entries. Duplicates value are allowed. Fails if any entry is absent from the enumeration.
 
@@ -81,6 +80,14 @@ Checks that _sut_ contains no duplicate items. Fails it contains an item (or mor
 Check.That(new[] {3, 5, 666 }).ContainsNoDuplicateItem();
 // this check fails
 Check.That(new[] {3, 5, 5, 666 }).ContainsNoDuplicateItem();
+```
+## ContainsNoNull()
+Checks that _sut_ contains no null entry. Fails otherwise.
+```csharp
+// this check succeeds
+Check.That(new[] {3, 5, 666 }).ContainsNoNull();
+// this check fails
+Check.That(new[] {"test", "another", null}}).ContainsNoNull();
 ```
 ## IsOnlyMadeOf(...)
 Checks that _sut_ contains all provided entries and no other, disregarding duplicated. Fails if any entry is absent from the enumeration or if the enumeration contains extra entries.
