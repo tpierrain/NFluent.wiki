@@ -13,6 +13,23 @@ Check.That(sut).HasSize(10);
 // this check fails
 Check.That(sut).HasSize(11);
 ```
+## IsInAscendingOrder(...)
+Checks that the _sut_ contains item sorted in an ascending order. This check accepts an optional _IComparer_ instance to verify a custom ordering.
+```csharp
+// this checks succeed
+Check.That(new[] { 1, 2, 3}).IsInAscendingOrder();
+// this check fails
+Check.That(new[] { 1, 3, 2}).IsInAscendingOrder();
+```
+
+## IsInDescendingOrder(...)
+Checks that the _sut_ contains item sorted in an ascending order. This check accepts an optional _IComparer_ instance to verify a custom ordering.
+```csharp
+// this checks succeed
+Check.That(new[] { 3, 2, 1}).IsInDescendingOrder();
+// this check fails
+Check.That(new[] { 3, 1, 2}).IsInDescendingOrder();
+```
 ## IsEmpty()
 Checks that the _sut_ is has no entry, fails otherwise.
 ```csharp
@@ -98,6 +115,16 @@ var integers = new[] {3, 3, 5, 5, 5, 666 };
 Check.That(integers).IsOnlyMadeOf(3, 5, 666);
 // this check fails
 Check.That(integers).IsOnlyMadeOf(3, 5, 666, 0);
+```
+## IsSubsetOf(...)
+Checks that _sut_ is a subset of another enumerable.
+Example
+```csharp
+var integers = new[] {3, 3, 5, 5, 5, 666 };
+// this check succeeds
+Check.That(new [] {3, 5, 5, 666}).IsSubjectOf(integers);
+// this check fails
+Check.That(new [] {3, 4, 5}).IsSubjectOf(integers);
 ```
 # Contains check extension
 The **Contains** check can be refined using postfix keywords.
