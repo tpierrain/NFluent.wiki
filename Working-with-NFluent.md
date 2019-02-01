@@ -9,4 +9,5 @@ Current NFluent versions (2.1+) are compatible with all Net versions: Framework 
 NFluent versions for Net Framework prior 4.0 (i.e 2.0, 3.0 and 3.5) define some delegates (standard in 4.0+); those types are declared in the NFluent namespace, but they may introduce naming ambiguities if you happen to use libraries that also define those types. You should be able to resolve ambiguity by prefixing the type with the proper namespace.
 
 # Other considerations
-NFluent supports [SourceLink](https://docs.microsoft.com/en-us/dotnet/standard/library-guidance/sourcelink), this allows you to debug through NFluent when you feel you need to.
+* NFluent supports [SourceLink](https://docs.microsoft.com/en-us/dotnet/standard/library-guidance/sourcelink), this allows you to debug through NFluent when you feel you need to.
+* NFluent assembly is signed so it can be referenced by signed assemblies
