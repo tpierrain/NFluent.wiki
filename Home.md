@@ -37,4 +37,5 @@ Happy reading. Enjoy, and check your code!
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
 * [Mocks](Mocks)
 * [Changelog](Changelog)
-NFluent is now listed on [Awesome.net](https://dotnet.libhunt.com/project/nfluent). Show some NFluent's love and post testimonies!
+
+NFluent is now listed on [**Awesome.net**](https://dotnet.libhunt.com/project/nfluent). Show some NFluent's love and post your testimony!
