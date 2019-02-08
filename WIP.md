@@ -5,7 +5,7 @@ user input (with **Input** and **InputLine** methods) and read/review what the c
 console (with the **Output** property). The class is disposable: nnormal behavior
 is restored on Dispose.
 Example
-
+```csharp
       using (var console = new CaptureConsole)
       {
           console.InputLine("12+13");
@@ -14,7 +14,7 @@ Example
           // perform the check
           Check.That(console.Output).IsEqualTo("25");
        }
- 
+ '''
 ### New checks
 * Console related checks (see above)
 
