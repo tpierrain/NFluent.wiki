@@ -30,3 +30,4 @@
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
 * [Mocks](Mocks)
 * [Changelog](Changelog)
+* [WIP/Beta](WIP)
