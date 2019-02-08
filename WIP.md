@@ -14,7 +14,7 @@ Example
           // perform the check
           Check.That(console.Output).IsEqualTo("25");
        }
- '''
+```
 ### New checks
 * Console related checks (see above)
 
