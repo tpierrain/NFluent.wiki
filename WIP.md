@@ -5,7 +5,7 @@ user input (with **Input** and **InputLine** methods) and read/review what the c
 console (with the **Output** property). The class is disposable: nnormal behavior
 is restored on Dispose.
 Example
-```csharp
+
       using (var console = new CaptureConsole)
       {
           console.InputLine("12+13");
@@ -14,7 +14,7 @@ Example
           // perform the check
           Check.That(console.Output).IsEqualTo("25");
        }
-```
+ 
 ### New checks
 * Console related checks (see above)
 
@@ -26,7 +26,9 @@ Example
 * Revised signature for enumerable checks to reduce type erasure (loss of type information when chaining checks). Regression tests have been added regarding non generic IEnumerable support, but as the changes
 are significant, please revert to us if you face issues.
 * Fixes reporting of end of line markers: only carriage return chars were reported.
-
+* Changed error text for missing or extra lines in string to make it clearer.
+* IsEqualTo provides more details for IEnumerable (make sure first different item is visible).
+* Number of items in expected value was often not reported in error messages.
 
 ### Fixes
 * Fix false positive with TimeSpan due linked to precision loss. It concerns: IsEqualTo(TimeSpan), IsLessThan(TimeSpan), IsGreaterThan(TimeSpan)
