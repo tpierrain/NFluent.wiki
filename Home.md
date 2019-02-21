@@ -36,6 +36,7 @@ Happy reading. Enjoy, and check your code!
   * [Advanced Checks](advanced-checks)
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
 * [Mocks](Mocks)
+* [Versioning Policy](Versioning)
 * [Changelog](Changelog)
 * [WIP/Beta](WIP)
 
