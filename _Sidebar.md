@@ -1,7 +1,7 @@
 * [Welcome](./)
   * [Changelog](Changelog)
   * [WIP/Beta](WIP)
-  * [Versionning Policy](Versionning)
+  * [Versioning Policy](Versioning)
 * [How to start](Welcome-to-the-NFluent-wiki)
   * [Working with NFluent](working-with-NFluent)
   * [Check entry point](NFluent's-assertions-structure)
