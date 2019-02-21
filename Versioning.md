@@ -13,7 +13,7 @@ We **do increase** the major version number when the signature of check(s) chang
 
 We **shall increase** the major version number in case of behavioural change of checks, i.e. when a check fails when it succeeded before or vice-versa. We **will not increase** the major version number when the behaviour was not fully documented or not obvious.
 
-Those rules apply to 'checks' and user facing features. We apply a similar, but more relaxed policy regarding extensibility features.
+These rules apply to 'checks' and user facing features. We apply a similar, but more relaxed policy regarding extensibility features. Typically, this implies that breaking changes may be introduced in extensibility APIs without an increase of the major version number.
 
 ## Minor version
 Most releases will have an increased minor version number.
