@@ -1,4 +1,7 @@
 * [Welcome](./)
+  * [Changelog](Changelog)
+  * [WIP/Beta](WIP)
+  * [Versionning Policy](Versionning)
 * [How to start](Welcome-to-the-NFluent-wiki)
   * [Working with NFluent](working-with-NFluent)
   * [Check entry point](NFluent's-assertions-structure)
@@ -26,5 +29,3 @@
   * [Advanced Checks](advanced-checks)
 * [Auxiliary types](types) ([TimeUnit](types#timeunit))
 * [Mocks](Mocks)
-* [Changelog](Changelog)
-* [WIP/Beta](WIP)
