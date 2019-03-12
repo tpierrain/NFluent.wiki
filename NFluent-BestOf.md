@@ -1,7 +1,7 @@
 # Your first checks
 NFluent offers dozens of specialised checks to help you have clear and explicit unit tests. Newcomers may find this overwhelming and be left wondering how to navigate in this jungle. This page is here to guide them and help them focus on the most important things first
 
-# Expected result
+# Expected results
 Proper unit tests use explicit and constant values to describe the expected results. It typically means providing constant input (as parameters for example) and expecting a constant output.
 
 Let's assume you are working on desktop calculator that is expressed as a single method:
