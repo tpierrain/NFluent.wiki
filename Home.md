@@ -9,7 +9,7 @@ Note this is not a classical API documentation, with method signature and parame
 
 Happy reading. Enjoy, and check your code!
 
-**Refer To V 2.4.1**
+**Refer To V 2.5.0**
 
 ## Entries:
 * [Welcome](./)
