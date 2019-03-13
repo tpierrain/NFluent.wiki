@@ -176,7 +176,7 @@ Check.That(integers).HasElementAt(0).Which().IsEqualTo(2);
 ## HasElementAt(_expected_)
 Checks that _sut_ contains an entry at the _expected_ index.
 
-_Can be followed by Wich()._
+_Can be followed by Which()._
 
 ```csharp
 var integers = new[] {3, 5, 666 };
@@ -213,7 +213,7 @@ Check.That(integers).HasLastElement().Which().IsEqualTo(666);
 Check.That(new int[0]).HasLastElement();
 ```
 ## HasOneElement()
-Checks that _sut_ contains one entry at the last index. Fails if the array is empty or has move thant one item.
+Checks that _sut_ contains one entry at the last index. Fails if the array is empty or has more than one item.
 
 _Can be followed by Which()._
 
