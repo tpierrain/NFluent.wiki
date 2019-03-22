@@ -16,18 +16,23 @@ You should upgrade NFluent on a regular basis. We strongly recommend you upgrade
 - **You must read the release notes to understand where breaking changes have been introduced.** You should then estimate what effort the migration will change and plan it accordingly.
 - The recommended migration strategy is to build with the new version and fix build errors, if any.
 
-## The second version number (minor) has change (_x.y.z => x.(y+1).z'_)
+## The second version number (minor) has changed (_x.y.z => x.(y+1).z'_)
 - You should read the release notes to discover what features have been introduced.
 - The upgrade should be transparent, i.e. without any build errors. 
 - You may have some warnings due to check flagged as _Obsolete_ (they will be documented in the readme), you should migrate relevant checks to the new syntax.
 - **If you have build error(s), please open an issue on GitHub so we can address the problem**.
 - **in some cases, you may have tests that fail with the new version**, whereas they were successful until then. **The likely explanation is that a NFluent's issue has been fixed**. Read the release notes, the change should be documented. If you disagree with the result, please open a Github issue.
 
-## The patch version number has change (_x.y.z => x.y.(z+1)_)
+## The patch version number has changed (_x.y.z => x.y.(z+1)_)
 - The upgrade should be transparent, i.e. without any build errors. 
 - You should read the release notes to discover what issues have been fixed.
 - **in some cases, you may have tests that fail with the new version**, whereas they were successful until then. **The likely explanation is that a NFluent's issue has been fixed**. Read the release notes, the change should be documented. If you disagree with the result, please open a Github issue.
 
+# Beta versions
+We regularly publish beta versions. They are available through [MyGet dupdobnightly channel](https://www.myget.org/feed/dupdobnightly/package/nuget/NFluent). 
+> MyGet is an alternative to Nuget.org. To access NFluent beta, you just have to add it as a source in your Nuget configuration. You can do this either through VisualStudio GUI or through the CLI. You just need to do it once, then you will see NFluent betas alongside other versions. You can see detailed documentation and how to on [MyGet site](https://docs.myget.org/docs/walkthrough/getting-started-with-nuget).
+
+Beta versions **goes through the same quality gates** as the official/stable releases. They have **no known bugs** and are **production ready**. But **upcoming features may not be stabilized yet** and you should expect API differences (often naming related) between a beta and the next stable release. The upcoming features are listed in the release notes.
 
 # Policy
 ## Major version
