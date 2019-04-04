@@ -107,7 +107,8 @@ Check.That(new[] {3, 5, 666 }).ContainsNoNull();
 Check.That(new[] {"test", "another", null}}).ContainsNoNull();
 ```
 ## IsOnlyMadeOf(...)
-Checks that _sut_ contains all provided entries and no other, disregarding duplicated. Fails if any entry is absent from the enumeration or if the enumeration contains extra entries.
+Checks that _sut_ contains only entries from a list of possible values, disregarding duplicated.
+It fails if the _sut_ contains any value absent from the _given_ list. Note that this implies this check is always successful when _sut_ is empty.
 
 ```csharp
 var integers = new[] {3, 3, 5, 5, 5, 666 };
