@@ -11,7 +11,7 @@ Check.That(sut).IsEqualTo("myResult");
 Check.That(sut).IsEqualTo("MyResult");
 ```
 This is the go to checks for most of your needs. It is available for **any** type and has the following behaviour:
-* if both values are equals from BCL point of view, they are considered equal (i.e. _object.Equals(sut, expected == true_))
+* if both values are equals from BCL point of view, they are considered equal (i.e. _object.Equals(sut, expected) == true_)
 * for IEEE types (_float_ and _double_), NFluent expect stricts equality, but it will suggest to use [IsCloseTo](https://github.com/tpierrain/NFluent/wiki/Numeric-types#isclosetoexpected-tolerance) instead.
 * for _IEnumerable_ types (including _IDictionary_), NFluent compares the content of the enumeration, recursively if necessary (for arrays of arrays, as an example). It expects **items to be in the same order**. If you want to compare the content of enumerations disregarding the order, please use [IsEquivalentTo](https://github.com/tpierrain/NFluent/wiki/Enumerable-types#isequivalentto).
 
