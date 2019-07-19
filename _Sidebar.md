@@ -20,6 +20,7 @@
   * [Char](Characters) ([Properties](Characters#properties), [Value](Characters#Value))
   * [IComparable](IComparable)
   * [DateTime](DateTime-checks)
+  * [DateTimeOffset](DateTimeOffset-checks)
   * [Misc](Misc-checks): [Boolean](Misc-checks#boolean), [TimeSpan](Misc-Checks#timespan), [Stream](Misc-Checks#stream), [Enum](Misc-checks#enum), [EventWaitHandle](Misc-checks#eventwaithandle)
 * [Check.ThatCode](Check.ThatCode)
   * [Exceptions](Check.ThatCode#exceptions)
