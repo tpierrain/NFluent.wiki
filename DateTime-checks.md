@@ -16,9 +16,9 @@ Checks that the _sut_ is equal to the _expected_ DateTime, disregarding seconds.
 ```csharp
 var sut = new DateTime(2018, 2, 6, 9, 18, 12);
 // This check succeeds
-Check.That(sut).IsEqualToIgnoringMilliseconds(new DateTime(2018, 2, 6, 9, 18, 15);
+Check.That(sut).IsEqualToIgnoringSeconds(new DateTime(2018, 2, 6, 9, 18, 15);
 // This check fails
-Check.That(sut).IsEqualToIgnoringMilliseconds(new DateTime(2018, 2, 6, 9, 17, 12);
+Check.That(sut).IsEqualToIgnoringSeconds(new DateTime(2018, 2, 6, 9, 17, 12);
 ```
 ## IsEqualToIgnoringMinutes(_expected_)
 Checks that the _sut_ is equal to the _expected_ DateTime, disregarding minutes.
@@ -26,9 +26,9 @@ Checks that the _sut_ is equal to the _expected_ DateTime, disregarding minutes.
 ```csharp
 var sut = new DateTime(2018, 2, 6, 9, 18, 12);
 // This check succeeds
-Check.That(sut).IsEqualToIgnoringMilliseconds(new DateTime(2018, 2, 6, 9, 17, 15);
+Check.That(sut).IsEqualToIgnoringMinutes(new DateTime(2018, 2, 6, 9, 17, 15);
 // This check fails
-Check.That(sut).IsEqualToIgnoringMilliseconds(new DateTime(2018, 2, 6, 8, 18, 12);
+Check.That(sut).IsEqualToIgnoringMinutes(new DateTime(2018, 2, 6, 8, 18, 12);
 ```
 
 ## IsEqualToIgnoringHours(_expected_)
@@ -37,9 +37,9 @@ Checks that the _sut_ is equal to the _expected_ DateTime, disregarding minutes.
 ```csharp
 var sut = new DateTime(2018, 2, 6, 9, 18, 12);
 // This check succeeds
-Check.That(sut).IsEqualToIgnoringMilliseconds(new DateTime(2018, 2, 6, 8, 17, 15);
+Check.That(sut).IsEqualToIgnoringHours(new DateTime(2018, 2, 6, 8, 17, 15);
 // This check fails
-Check.That(sut).IsEqualToIgnoringMilliseconds(new DateTime(2018, 2, 7, 9, 18, 12);
+Check.That(sut).IsEqualToIgnoringHours(new DateTime(2018, 2, 7, 9, 18, 12);
 ```
 ## IsSameDayAs(expected)
 Checks that _sut_ has the same month as _expected_; fails otherwise.
