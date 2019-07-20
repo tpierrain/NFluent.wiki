@@ -1,3 +1,34 @@
+## V 2.6.0
+
+### New feature
+* NFluent now supports assumption through Assume entry point. For example ou express it as :Assume.That(sut).IsEqualTo(expected); in a nutshell
+you type Assume instead of Check. All checks are available. Note that actual support depends on the underlying testing framework. As of now
+it is supported for NUnit and MsTest
+* NFluent now supports DateTimeOffset type with the same checks than for DateTime. These checks fails
+if the offsets are different. The IsSameUtcInstant cheks perform a comparison integrating the offset.
+
+### New checks
+* You can use WhoseSize() to check the size of an enumeration. It is used as an extension keyword, as in:
+Check.That(enum).WhoseSize().IsEqualTo(3)
+
+### Improvements
+* When using the Equals method, NFluent now uses expected.Equals(actual) instead of actual.Equals(expected).
+This should have limited impact.
+* Actual and expected value naming has been redesigned to improve naming accuracy. Impact vary depending on checks and types.
+* Comparison of enumeration now provides details regarding the differences. You can control
+how many differences are reported using the property **ExtensionsCommonHelpers.CountOfLineOfDetails**.
+* Cleaned up the reporting of array fields when using Considering. The superfluous dot (as in _field.[index]_)
+has been removed.
+* Improved implementation for Equals when using Considering. You should use IsEqualTo when checking for
+* equality, but we also provide an implementation of Equals as a failsafe.
+
+### Fixes
+* Fix issue with IEnumerable<object> and Contains(Exactly), IsEqualTo, IsEquivalentTo.
+* Several error messages have been improved due to fix on check helpers.
+* NotSupportedException when using ContainsExactly on strings.
+* Fix issue with single dimension arrays and field based checks where the LAST item of the array
+* was not evaluated during the check (issue found thanks to mutation test)
+* Comparing Array with considering was no different than when using IsEqualTo. This has been fixed.
 Therefore error messages are now in line with what was expected
 
 ### Extensibility
@@ -14,4 +45,3 @@ exception's message when the issue is the exception's type.
 
 ### GitHub Issues
 * #225, #291, #292, #295, #296, #297, #299, #302
-
