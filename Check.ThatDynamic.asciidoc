@@ -1,4 +1,4 @@
-**Check.ThatDynamic** allows to perform some checks on Dynamics.
+**Check.ThatDynamic** allows to perform basic checks on Dynamics.
 
 ## IsNotNull()
 Checks that the _sut_ is a non null dynamic.
