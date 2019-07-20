@@ -1,11 +1,9 @@
 ## V 2.6.0
 
 ### New feature
-* NFluent now supports assumption through Assume entry point. For example ou express it as :Assume.That(sut).IsEqualTo(expected); in a nutshell
-you type Assume instead of Check. All checks are available. Note that actual support depends on the underlying testing framework. As of now
-it is supported for NUnit and MsTest
-* NFluent now supports DateTimeOffset type with the same checks than for DateTime. These checks fails
-if the offsets are different. The IsSameUtcInstant cheks perform a comparison integrating the offset.
+* NFluent now supports assumption through Assuming entry point. For example you express it as : Assuming.That(sut).IsEqualTo(expected); in a nutshell you type Assuming instead of Check. All checks are available. Note that actual support depends on the underlying testing framework. As of now it is supported for NUnit and MsTest
+* NFluent now supports DateTimeOffset type with the same checks as for DateTime. These checks fails
+if the offsets are different. The IsSameUtcInstantxx checks perform a comparison integrating the offset.
 
 ### New checks
 * You can use WhoseSize() to check the size of an enumeration. It is used as an extension keyword, as in:
@@ -32,7 +30,7 @@ has been removed.
 Therefore error messages are now in line with what was expected
 
 ### Extensibility
-Foreword: several breaking changes have been introduced that may trigger build error in your custom extensions if you have made any.
+Foreword: Several breaking changes have been introduced that may trigger build error in your custom extensions if you have made any.
 Methods and types have been renamed, so your code will have to refer the new names. IF YOU ENCOUNTER ISSUES AND NEED ASSISTANCE, please open an issue, we will assist you ASAP.
 * All lambda/code specific interfaces (ICodeCheck<T>...) and classes have been removed. NFluent now uses the standard interfaces and types (i.e. Check<T>)
 * ICheckLogic.DefineExpectedValues now expects an generic IEnumerable<T> instead of a plain IEnumerable
