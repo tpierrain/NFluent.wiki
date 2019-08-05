@@ -31,15 +31,45 @@ Example:
 using(var capture = new CaptureConsole())
 {
 ...
-    Console.WriteLine("hello");
-    // this test succeeds
-    Console.WriteLine("hello");
-    Check.That(capture.Output).IsEqualTo("hello");
-    // this test fails
-    Check.That(capture.Output).IsEqualTo("hello");
-    // Output is actually "hello"+Environment.Newline+"hello"
+    Console.WriteLine("ABC");
+    Check.That(capture.Output).IsEqualTo("ABC"); // Fail
+    Check.That(capture.Output).IsEqualTo("ABC"+Environment.NewLine); // Success
 }
 ```
+
+It could be handy to use the `AsLines` extension.
+
+Example:
+```csharp
+using (var capture = new CaptureConsole())
+{
+...
+    Console.WriteLine("ABC");
+    Console.WriteLine("DEF");
+
+    Check.That(capture.Output)
+        .AsLines()
+        .ContainsExactly("ABC", "DEF", "");
+...
+}```
+
+And yes, even if you call only twice `Console.WriteLine`, there are 3 lines and the last one is empty.
+If you really want to avoid this, you can trim the last new line.
+
+Example:
+```csharp
+using (var capture = new CaptureConsole())
+{
+...
+    Console.WriteLine("ABC");
+    Console.WriteLine("DEF");
+
+    Check.That(capture.Output.TrimEnd(Environment.NewLine.ToCharArray()))
+        .AsLines()
+        .ContainsExactly("ABC", "DEF");
+...
+}```
+
 
 ## Methods
 ### Input
