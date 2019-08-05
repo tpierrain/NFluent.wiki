@@ -51,12 +51,14 @@ using (var capture = new CaptureConsole())
         .AsLines()
         .ContainsExactly("ABC", "DEF", "");
 ...
-}```
+}
+```
 
 And yes, even if you call only twice `Console.WriteLine`, there are 3 lines and the last one is empty.
 If you really want to avoid this, you can trim the last new line.
 
 Example:
+
 ```csharp
 using (var capture = new CaptureConsole())
 {
@@ -68,7 +70,8 @@ using (var capture = new CaptureConsole())
         .AsLines()
         .ContainsExactly("ABC", "DEF");
 ...
-}```
+}
+```
 
 
 ## Methods
