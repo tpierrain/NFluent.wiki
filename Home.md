@@ -48,5 +48,6 @@ Happy reading. Enjoy, and check your code!
 * [Versioning Policy](Versioning)
 * [Changelog](Changelog)
 * [WIP/Beta](WIP)
+* [Misc. links](Misc)
 
 NFluent is now listed on [**Awesome.net**](https://dotnet.libhunt.com/project/nfluent). Show some NFluent's love and post your testimony!
