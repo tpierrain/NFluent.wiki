@@ -2,6 +2,8 @@
 This page lists articles and videos about NFluent
 
 # They talk about NFluent
+[Arolla's blog (french)](http://www.arolla.fr/blog/2014/07/presentation-de-nfluent/)
+[Fathi's blog (french)](http://blogs.developpeur.org/fathi/archive/2014/03/06/nfluent-l-outil-indispensable-pour-vos-tests-unitaires.aspx)
 
 # They demo NFluent
 
