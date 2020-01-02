@@ -2,6 +2,7 @@
   * [Changelog](Changelog)
   * [WIP/Beta](WIP)
   * [Versioning Policy](Versioning)
+  * [Design FAQ](Design-FAQ)
 * [How to start](Welcome-to-the-NFluent-wiki)
   * [Working with NFluent](working-with-NFluent)
   * [Check entry points](NFluent's-assertions-structure)
