@@ -13,6 +13,14 @@ Check.That(sut).HasSize(10);
 // this check fails
 Check.That(sut).HasSize(11);
 ```
+## WhoseSize()
+Allows to perform checks on the enumerable size.
+
+```csharp
+var sut = new int[10];
+// this check succeeds
+Check.That(sut).WhoseSize().IsLessThan(15);
+```
 ## IsInAscendingOrder(...)
 Checks that the _sut_ contains item sorted in an ascending order. This check accepts an optional _IComparer_ instance to verify a custom ordering.
 ```csharp
