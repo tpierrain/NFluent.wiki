@@ -1,4 +1,4 @@
-# NFluent does not require any configuration effort
+# NFluent does not require any configuration effort and works out of the box
 
 That being said, you can influence the behaviour through some properties.
 
@@ -38,4 +38,11 @@ The checked string:
 	["Let's be h...<<truncated>>...xte"]
 The expected string:
 	["another lo...<<truncated>>...ed."]
+```
+# Error details
+NFluent focuses on providing only the most relevant information in case of check failure. Some checks can provide details information regarding the difference between the expected valued and the _sut_. For exmaple, string and enumeration comparison can provide you with a list of differences. By default, NFluent reports the first 5 differences. But you can control this thanks to the **CountOfLineOfDetails** property. As in:
+
+```
+// ensure up to 20 details are provided when comparing string or enumerations
+Check.CountOfLineOfDetails = 10;
 ```
