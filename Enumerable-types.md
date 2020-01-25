@@ -13,7 +13,7 @@ Check.That(sut).HasSize(10);
 // this check fails
 Check.That(sut).HasSize(11);
 ```
-## WhoseSize()
+## WhoseSize() (V2.6)
 Allows to perform checks on the enumerable size.
 
 ```csharp
