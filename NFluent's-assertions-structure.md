@@ -38,7 +38,7 @@ This one must be used to capture _dynamics_ type, otherwise you will have compil
 ## Check.ThatEnum
 This one can be used on **value** types, such as _structs_ or _enums_. While those types can be checked with **Check.That**, **Check.ThatEnum** offers some enum/struct specific checks.
 
-# Assumptions (V.2.6.0)
+# Assumptions (V2.6)
 NFluent supports assumptions like check. Assumptions are used to verify that some preconditions are met. If they are not met, the test is marked as inclusive. An example of usage is to verify that some API is available/up.
 Note that this features works only with unit testing framework that offers assumption (NUnit and MsTest).
 When using xUnit or an unknown testing framework, the test will appear as failed.
