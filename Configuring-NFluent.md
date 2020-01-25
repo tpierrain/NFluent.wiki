@@ -39,7 +39,7 @@ The checked string:
 The expected string:
 	["another lo...<<truncated>>...ed."]
 ```
-# Error details
+# Error details (V2.6)
 NFluent focuses on providing only the most relevant information in case of check failure. Some checks can provide details information regarding the difference between the expected valued and the _sut_. For exmaple, string and enumeration comparison can provide you with a list of differences. By default, NFluent reports the first 5 differences. But you can control this thanks to the **CountOfLineOfDetails** property. As in:
 
 ```
