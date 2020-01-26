@@ -1,4 +1,11 @@
 The following checks can be used on generic dictionaries.
+# What is considered as a Dictionary?
+For compatibility as well as convenience, NFluent has a broad acceptance for dictionaries:
+* *IDictionary* implementation (non generic).
+* *IReadOnly<,>* implementations.
+* *IDictionary<,>* implementations.
+* *IEnumerable<,>* implementations.
+
 # Contents
 ## ContainsKey(_expectedKey_)
 Checks that the _sut_ is a dictionary containing _expectedKey_ as a key; fails otherwise.
