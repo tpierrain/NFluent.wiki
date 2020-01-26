@@ -5,6 +5,7 @@ For compatibility as well as convenience, NFluent has a broad acceptance for dic
 * *IReadOnly<,>* implementations.
 * *IDictionary<,>* implementations.
 * *IEnumerable<,>* implementations.
+* *Hashtable*.
 
 # Contents
 ## ContainsKey(_expectedKey_)
