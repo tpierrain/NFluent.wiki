@@ -4,7 +4,7 @@ For compatibility as well as convenience, NFluent has a broad acceptance for dic
 * *IDictionary* implementation (non generic).
 * *IReadOnly<,>* implementations.
 * *IDictionary<,>* implementations.
-* *IEnumerable<,>* implementations.
+* *IEnumerable<,>* implementations (as of V2.7).
 * *Hashtable*.
 
 # Contents
