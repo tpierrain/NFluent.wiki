@@ -59,12 +59,28 @@ ICheckLogic<T> Fail(string errorMessage, MessageOptions option = MessageOptions.
 Where:
 - _errorMessage_: error message template, using ```{checked}``` and ```{expected}```as placeholders for the _sut_ and the provided _expected_ value (if any).
 - _option_: flag enumeration that allows to specify options for error message structure. See above.
-```
+```csharp
  ...
  Fail( "The {checked} is even, whereas it should be odd.");
 ```
 
-## Building complex error message
+## When you need more complex analysis
+### CheckSutAttribute
+Allow to perform tests on any sut's property or attribute. 
+Signature:
+```csharp
+ICheckLogic<TU> CheckSutAttributes<TU>(Func<T, TU> sutExtractor, string sutLabel);
+```
+**where** 
+- _sutExtractor_ is a lambda that extract the property or attribute you wish to check
+- _sutLabel_ is the property's name as you want it to appear in error messages.
+
+Example
+```csharp
+CheckSutAttributes( s => s.Message, "error message").FailWhen( m => m != expectedValue);
+```
+Note that after a call to CheckSutAttributes, every check you perform will be against the extracted value. As of now, there is no method to switch back to the original _sut_.
+
 ### Analyze
 Allow to execute arbitrary lambda to implement complex checks.
 Methods presented here provide limited flexibility in error message generation: you can have a specific error message depending on the failure cause, but messages themselves are static.
@@ -95,7 +111,6 @@ public static ICheckLink<ICheck<DateTime>> IsInSameMonthAs(this ICheck<DateTime>
             
     return ExtensibilityHelper.BuildCheckLink(check);
 }
-
 ```
 
 ## Providing context for error messages
