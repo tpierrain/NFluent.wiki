@@ -82,7 +82,7 @@ Check.ThatCode( () =>
 ```
 
 ### AndWhichMessage()
-When you need to perform more complex check on the error message that simple equality to an expected value, **AndWhichMessage** allows you to perform any check on the error message as a string.
+**Not a check**. When you need to perform more complex check on the error message that simple equality to an expected value, **AndWhichMessage** allows you to perform any check on the error message as a string.
 Example:
 ```csharp
 // This check succeeds
@@ -97,6 +97,15 @@ Check.ThatCode( () =>
 }).Throws<ApplicationException>().AndWhichMessage().EndsWith("Failure");
 ```
 
+## WhichMember(propertyExpression)
+**Not a check**. Allows to perform checks on any property(ies) of a raised exception. Example:
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+  throw new ArgumentNullException("theParam");
+}).Throws<ArgumentNullException>().WhichMember( x => x.ParamName).IsEqualTo("theParam");
+```
 
 # Results extension
 ## WhichResult<_Type_>()
