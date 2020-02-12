@@ -97,7 +97,7 @@ Check.ThatCode( () =>
 }).Throws<ApplicationException>().AndWhichMessage().EndsWith("Failure");
 ```
 
-## WhichMember(propertyExpression)
+## WhichMember(propertyExpression) (V2.7)
 **Not a check**. Allows to perform checks on any property(ies) of a raised exception. Example:
 ```csharp
 // This check succeeds
@@ -159,5 +159,3 @@ Check.ThatCode(
   }
 }).ConsumesLessThan(10, TimeUnit.Milliseconds);
 ```
-
-
