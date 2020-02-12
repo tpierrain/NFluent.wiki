@@ -81,6 +81,23 @@ Check.ThatCode( () =>
 }).Throws<ApplicationException>().WithMessage("GeneralFailure");
 ```
 
+### AndWhichMessage()
+When you need to perform more complex check on the error message that simple equality to an expected value, **AndWhichMessage** allows you to perform any check on the error message as a string.
+Example:
+```csharp
+// This check succeeds
+Check.ThatCode( () =>
+{
+  throw new Exception("GeneralFailure");
+}).Throws<ApplicationException>().AndWhichMessage().StartsWith("General");
+// This check succeeds
+Check.ThatCode( () =>
+{
+  throw new ApplicationException("Failure");
+}).Throws<ApplicationException>().AndWhichMessage().EndsWith("Failure");
+```
+
+
 # Results extension
 ## WhichResult<_Type_>()
 **Not a check**. Allows to perform checks on the result of the function checked thanks to **Check.ThatCode** or **Check.ThatAsyncCode**
