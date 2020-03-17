@@ -2,6 +2,37 @@
 This page is a simple copy paste of the the package readme. It will provide you with details regarding when issues were fixed and features added.
 
 ---------------
+# V 2.7.0
+# New checks
+* You can use IsCloseTo on DateTime and DateTimeOffset to check if a given date is close to a reference one.
+* You can provide your own equality comparer (as an implementation of IEqualityComparer) when using IsEqualTo.
+
+      Check.That(sut).IsEqualTo(expected, new MyEqualityComparer());
+
+# Improvements
+* Check.That(IEnumerable).IsEquivalent(...) now uses default logic for equality check.
+* Significantly improved error messages for enumeration and dictionary equality comparison.
+* Restore typed IsEqualTo check. It should ensure smoother experience with autocompletion logic. Non typed version
+(using Object as a parameter) is still available.
+* You can use WhichMember to perform checks on any member of an exception.
+       
+      Check.ThatCode(() => {...}).Throws<ArgumentException>().
+        WhichMember( x=> x.ParamName).IsEqualTo(myArg);
+
+# Fixes
+* the Not operator no longer erases the custom message set using WithCustomMessage
+* Check.That(IDictionary).IsEquivalent now fails as expected when the sut has entries that do not exist in the expected dictionary.
+* IsEquivalent now performs deep equivalence. For example, it supports Dictionaries of Dictionaries
+* NFluent now mimics Net implicit type conversion for numeric types so that IsEqualTo behaves as expected when implicit conversion required
+* Enum properties are properly considered when using Considering.
+* Enumeration of KeyValue pairs are no longer treated as dictionaries but as enumeration. This behavior was a hack
+to support custom IDictionary<K,V> implementations. Detection logic has been improved so this is no longer necessary.
+* Check.That(IEnumerable).IsInDescendingOrder no longer requires items to implement IComparable
+
+# GitHub Issues
+* #306, #312, #313, #314, #315, #317, #319, #320, #321
+
+---------------
 ## V 2.6.0
 
 ### New feature
