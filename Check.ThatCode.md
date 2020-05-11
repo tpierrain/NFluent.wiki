@@ -8,12 +8,12 @@ Checks that the code does not throw any exception; fails if any exception is thr
 ```csharp
 // This check succeeds
 Check.ThatCode( () =>
-{}).DoesNoThrow();
+{}).DoesNotThrow();
 // This check fails
 Check.ThatCode( () =>
 {
   throw new Exception();
-}).DoesNoThrow();
+}).DoesNotThrow();
 ```
 ## Throws<_Type_>(), ThrowsType(_Type) _(V2.2+)_
 Checks that the code does throw an exception of type _Type_; fails if no exception or any other exception is thrown.
