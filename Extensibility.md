@@ -23,7 +23,7 @@ Check.That("12").IsThisNumber(14);
 
 ## General Signature
 ### Parameters
-The signature of our check must be:
+The signature of your check must be:
 ```csharp
 // static class to hosts extension methods
 public static class MyChekcs
