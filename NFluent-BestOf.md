@@ -12,7 +12,7 @@ class DeskCalculator
 }
 ```
 
-So you may to check all the basic operations, using 4 and 2:
+So you may need to check all the basic operations, using 4 and 2:
 ```csharp
 public void TestCalculator()
 {
