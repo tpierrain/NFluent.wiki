@@ -27,7 +27,7 @@ public void TestCalculator()
 ### So the check you are going to use 80% of the time is **IsEqualTo**. But...
 For some types of object, equality may be a bit too strict.
 For example:
-* double computation introduces various rounding errors along the calculation or give a result  that cannot be exactly represented in binary (see [Wikipedia](https://en.wikipedia.org/wiki/Double-precision_floating-point_format))
+* double (float) computation introduce various rounding errors along the calculation or give results that cannot be exactly represented in binary (see [Wikipedia](https://en.wikipedia.org/wiki/Double-precision_floating-point_format))
 * result may be provided as an enumeration, but the order is not important
 *...
 
