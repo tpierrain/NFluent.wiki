@@ -1,5 +1,3 @@
-The following checks are available both for `DateTime` and `DateTimeOffset`, unless specified otherwise.
-
 # Equality
 
 ## IsEqualToIgnoringMilliseconds(_expected_)
