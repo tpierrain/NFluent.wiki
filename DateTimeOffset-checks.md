@@ -112,3 +112,16 @@ DateTimeOffset dateTimeOffsetA = new DateTimeOffset(new DateTime(2000, 1, 1, 0, 
 DateTimeOffset dateTimeOffset2 = new DateTimeOffset(new DateTime(2000, 1, 2, 2, 1, 0, 999), TimeSpan.FromHours(1));
 Check.That(dateTimeOffsetA).MatchTheSameUtcInstantIgnoringHours(dateTimeOffsetB);
 ```
+
+## IsCloseTo(_expected_, _tolerance_)
+Checks that _sut_ is close to the _expected_ date time, within +/- _tolerance_.
+The tolerance can be a _Timespan_ or a _Duration_.
+```csharp
+var sut = new DateTimeOffset(new DateTime(2018, 2, 6, 9, 18, 12), TimeSpan.Zero);
+// This check succeeds
+Check.That(sut).IsCloseTo(new DateTimeOffset(new DateTime(2018, 2, 6, 9, 18, 15), TimeSpan.Zero), new Duration(5, TimeUnit.Minutes));
+// This check succeeds
+Check.That(sut).IsCloseTo(new DateTimeOffset(new DateTime(2018, 2, 6, 9, 18, 15), TimeSpan.Zero), TimeSpan.FromMinutes(5));
+// This check fails
+Check.That(sut).IsCloseTo(new DateTimeOffset(new DateTime(2018, 2, 6, 9, 18, 02), TimeSpan.Zero), new Duration(5, TimeUnit.Minutes));
+```
