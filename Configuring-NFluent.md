@@ -46,3 +46,9 @@ NFluent focuses on providing only the most relevant information in case of check
 // ensure up to 20 details are provided when comparing string or enumerations
 Check.CountOfLineOfDetails = 10;
 ```
+
+# Customise error reporting
+You can customise the error reporting mechanism, which default to raising the appropriate exception (depending on the unit test framework). You can provide your custom implementation of `IErrorReporter` and declare it as the default report using the `Check.Reporter` property:
+```chsarp
+  Check.Reporter = new MyReport();
+```
