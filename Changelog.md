@@ -2,14 +2,34 @@
 This page is a simple copy paste of the the package readme. It will provide you with details regarding when issues were fixed and features added.
 
 ---------------
-# V 2.7.1
-# Fixes
+## V 2.8.0
+### Breaking changes
+* Removed typed overload for IsEqualTo. This may degrade autocompletion somewhat;
+* Equality comparison logic has been slightly revised to take failing `Equals` result when the expected type provides a specific implementation (only success was used so far).
+
+### New check
+* Is : replaces the typed overload for IsEqualTo
+
+### GitHub Issue
+* #335
+---------------
+## V 2.7.2
+### Fixes
+* HasFieldWithSameValues resulted in false positive when string fields had the same value.
+* IsZero failed for very small double (<1E-28) in previous versions.
+* IsEquivalentTo was not permissive enougth for dictionaries.
+
+### GitHub Issues
+* #331, #333# 
+---------------
+## V 2.7.1
+### Fixes
 * HasFieldsWithSameValues failed to properly compare when the expected value contained duplicate string. 
 More generally, instances where only checked once for equality; any subsequent check was assumed to be succesful. 
 This could lead to false positive (i.e. checks succeeded when it should have failed). 
 This regression was introduced by V 2.2.0 in 02/2018. Sorry about that.
 
-# GitHub Issues
+### GitHub Issues
 * #331
 
 ---------------
