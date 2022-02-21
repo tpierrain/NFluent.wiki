@@ -7,9 +7,6 @@ This page is a simple copy paste of the the package readme. It will provide you 
 * Removed typed overload for `IsEqualTo`. This may degrade autocompletion somewhat;
 * Equality comparison logic has been slightly revised to take failing `Equals` result when the expected type provides a specific implementation (only success was used so far).
 
-### New check
-* `Is` : replaces the typed overload for IsEqualTo
-
 ### GitHub Issue
 * #335
 ---------------
