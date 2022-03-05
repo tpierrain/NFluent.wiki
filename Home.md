@@ -11,6 +11,22 @@ Happy reading. Enjoy, and check your code!
 
 **Refer To V3.0 (beta)**
 
+## How to contact the team?
+### 1. Questions
+You can read this wiki to discover available checks and what you can do with them, as well as more advanced features that permit fine control of NFluent behaviour.
+If you need help, advice or want to make some remarks, you can reach for us through [Gitter](https://gitter.im/nfluent/community]).
+You can also contact the official NFluent Twitter account [@NFluent](https://twitter.com/Nfluent).
+You can ask anything related to NFluent (from how to install it to whatever complex check you need to achieve), we will our best to help you.
+
+### 2. Issues, feature requests and contributions
+Use GitHub issue pages to for those. False negatives (i.e. tests that succeed while they should have failed) are handled as urgent issue, are typically solved and released within a few days.
+This (free) post (on medium) is a good guide on how to create an issued: [Opening an Issue (in GitHub)](https://medium.com/@Cyrdup/opening-an-issue-in-github-faceb934283d?source=friends_link&sk=64819211f5630dd40bcbb419a486dd37).
+
+### 3. Joining the core team.
+Candidates are welcome.
+If you are interested in joining a strong open source project and want to help make a difference in development and testing practices, you can reach for us through previous listed channel. We will give you access to the project slack.
+Contributions can take many forms, it can be code, but articles, documentations and even (fact grounded) opinions are helpful.
+
 ## Entries:
 * [Welcome](./)
   * [Changelog](Changelog)
