@@ -14,7 +14,7 @@ This is the go to checks for most of your needs. It is available for **any** typ
 * if both values are equals from BCL point of view, they are considered equal (i.e. _object.Equals(sut, expected) == true_)
 * for floating types (_float_ and _double_), NFluent expects strict equality, but it will suggest to use [IsCloseTo](https://github.com/tpierrain/NFluent/wiki/Numeric-types#isclosetoexpected-tolerance) instead.
 * for _IEnumerable_ types, NFluent compares the content of the enumeration, recursively if necessary (for arrays of arrays, as an example). It expects **items to be in the same order**. If you want to compare the content of enumerations disregarding the order, please use [IsEquivalentTo](https://github.com/tpierrain/NFluent/wiki/Enumerable-types#isequivalentto).
-* for _IDicionary_ types (IDictionary, IDictionary<K,V>, IReadOnlyDictionary<K,V>), NFluent checks that each key is present with the expected value. 
+* for _IDictionary_ types (IDictionary, IDictionary<K,V>, IReadOnlyDictionary<K,V>), NFluent checks that each key is present with the expected value. 
 
 _Note: the comparison algorithm can be controlled through configuration._
 
