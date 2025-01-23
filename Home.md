@@ -9,7 +9,7 @@ Note this is not a classical API documentation, with method signature and parame
 
 Happy reading. Enjoy, and check your code!
 
-**Refer To V3.0 (beta)**
+**Refer To V3.0**
 
 ## How to contact the team?
 ### 1. Questions
